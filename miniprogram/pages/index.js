@@ -5,7 +5,21 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    word: "Click Petals",
+    noWordClass: "no-word",
+    noCenterLetterClass: "",
+    notRightClass: "",
+    letterCenter: "L",
+    letterOne: "O",
+    letterTwo: "N",
+    letterThree: "T",
+    letterFour: "D",
+    letterFive: "E",
+    letterSix: "I",
+    wordsList: ["lion", "loine"],
+    myWords: [],
+    existsWordClass: "",
+    existsWordIndex: -1
   },
 
   /**
@@ -62,5 +76,109 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+
+
+  setLetter: function (e) {
+    let letter = e.currentTarget.dataset.letter
+    let that = this
+    if (that.data.word == "Click Petals") {
+      that.data.word = ""
+    }
+    that.data.word += letter
+    this.setData({
+      word: that.data.word,
+      noWordClass: ""
+    })
+  },
+
+
+  deleteLetter: function (e) {
+    if (this.data.word == "Click Petals") {
+      return;
+    }
+    let word = this.data.word
+    word = word.substring(0, word.length - 1)
+    let that = this
+    that.data.word = word
+    this.setData({
+      word: that.data.word
+    })
+
+    if (that.data.word == "") {
+      that.data.word = "Click Petals"
+      this.setData({
+        word: that.data.word,
+        noWordClass: 'no-word'
+      })
+    }
+  },
+
+  check: function(e) {
+    if (this.data.word == "Click Petals") {
+      return;
+    }
+
+    if (!this.data.word.includes(this.data.letterCenter)) {
+      this.alertNoCenterLetter()
+      return;
+    }
+
+    let inputWord = this.data.word.toLowerCase()
+    if (!this.data.wordsList.includes(inputWord)) {
+      this.alerterNotRightWord()
+      return;
+    }
+    
+    if(this.data.myWords.includes(inputWord)) {
+      this.alertExistsWord()
+      this.setData({
+        existsWordIndex: this.data.myWords.indexOf(inputWord)
+      })
+      return;
+    }
+
+    this.data.myWords.push(inputWord)
+    this.data.word = "Click Petals"
+    this.setData({
+      word: "Click Petals",
+      noWordClass: "no-word",
+      myWords: this.data.myWords,
+      existsWordIndex: this.data.myWords.indexOf(inputWord)
+    })
+    this.alertExistsWord()
+  },
+
+  alertNoCenterLetter: function () {
+    this.setData({
+      noCenterLetterClass: "shake",
+    })
+    setTimeout(() => {
+      this.setData({
+        noCenterLetterClass: "",
+      })
+    }, 800);
+  },
+
+  alerterNotRightWord: function () {
+    this.setData({
+      notRightClass: "shake",
+    })
+    setTimeout(() => {
+      this.setData({
+        notRightClass: ""
+      })
+    }, 800);
+  },
+
+  alertExistsWord: function () {
+    this.setData({
+      existsWordClass: "spin",
+    })
+    setTimeout(() => {
+      this.setData({
+        existsWordClass: ""
+      })
+    }, 1000);
   }
 })

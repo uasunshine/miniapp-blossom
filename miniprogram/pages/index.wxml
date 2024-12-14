@@ -1,77 +1,385 @@
 <view class="blossom">
 
-<view class="help">?</view>
-
+<view class="help"><image src="/images/icons/help.svg" mode="scaleToFill"/></view>
+<view class="history"><image src="/images/icons/list.svg" mode="scaleToFill"/></view>
 <!-- 上半部分 -->
 <view class="kaikaikiki-flower-container">
-  <view class="word"></view>
-  <view class="kaikaikiki-flower">
+  <view class="word {{noWordClass}}">{{word}}</view>
+  <view class="points">90 POINTS</view>
+  <view class="kaikaikiki-flower {{notRightClass}}">
       <view class="petal-wrap">
-          <view class="petal" hoverClass="hoverd">
-            <view class="petal-letter-one letter">T</view>
+          <view class="petal" hover-class="hovered" data-letter="{{letterOne}}" bind:tap="setLetter">
+            <view class="petal-letter-one letter bonus">{{letterOne}}</view>
           </view>
       </view>
       <view class="petal-wrap">
-        <view class="petal" hoverClass="hoverd">
-          <view class="petal-letter-one letter">D</view>
+        <view class="petal" hover-class="hovered" data-letter="{{letterTwo}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter">{{letterTwo}}</view>
         </view>
       </view>
       <view class="petal-wrap">
-        <view class="petal" hoverClass="hoverd">
-          <view class="petal-letter-one letter">E</view>
+        <view class="petal" hover-class="hovered" data-letter="{{letterThree}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter">{{letterThree}}</view>
         </view>
       </view>
       <view class="petal-wrap">
-        <view class="petal" hoverClass="hoverd">
-          <view class="petal-letter-one letter">O</view>
+        <view class="petal" hover-class="hovered" data-letter="{{letterFour}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter">{{letterFour}}</view>
         </view>
       </view>
       <view class="petal-wrap">
-        <view class="petal" hoverClass="hoverd">
-          <view class="petal-letter-one letter">I</view>
+        <view class="petal" hover-class="hovered" data-letter="{{letterFive}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter">{{letterFive}}</view>
         </view>
       </view>
       <view class="petal-wrap">
-        <view class="petal" hoverClass="hoverd">
-          <view class="petal-letter-one letter">N</view>
+        <view class="petal" hover-class="hovered" data-letter="{{letterSix}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter">{{letterSix}}</view>
         </view>
       </view>
-      <view class="flower-heart" hoverClass="hoverd">
-        <view class="petal-letter-one letter">L</view>
+      <view class="flower-heart" hover-class="hovered" data-letter="{{letterCenter}}" bind:tap="setLetter">
+        <view class="petal-letter-center letter {{noCenterLetterClass}}">{{letterCenter}}</view>
       </view>
   </view>
 </view>
 
 <!-- 花架 -->
-<view class="stand">
-  <view class="confirm">
-    <button>Check</button>
-  </view>
-  <view class="pot-line">
-    <view class="flower-with-pot">
-      <view class="on-pot-flower">
-        <view class="on-pot-petal-wrap">
-          <view class="on-pot-petal"></view>
+<view class="stand-container">
+  <view class="stand">
+    <view class="confirm">
+      <view class="check" bind:tap="check">Check</view>
+      <view class="delete" bind:tap="deleteLetter">Delete</view>
+    </view>
+    <view class="pot-line">
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 0 ? existsWordClass : ''}}" hidden="{{!myWords[0]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
         </view>
-        <view class="on-pot-petal-wrap">
-          <view class="on-pot-petal"></view>
+        <view class="flower-pot">
+          <view class="soil"></view>
         </view>
-        <view class="on-pot-petal-wrap">
-          <view class="on-pot-petal"></view>
-        </view>
-        <view class="on-pot-petal-wrap">
-          <view class="on-pot-petal"></view>
-        </view>
-        <view class="on-pot-petal-wrap">
-          <view class="on-pot-petal"></view>
-        </view>
-        <view class="on-pot-petal-wrap">
-          <view class="on-pot-petal"></view>
-        </view>
-        <view class="on-pot-flower-heart"></view>
+        <view class="blossom-word" hidden="{{!myWords[0]}}">{{myWords[0]}}</view>
       </view>
-      <view class="flower-pot">
-        <view class="soil"></view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 1 ? existsWordClass : ''}}" hidden="{{!myWords[1]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[1]}}">{{myWords[1]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[2]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[2]}}">dance</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[3]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[3]}}">nahifewnewa</view>
+      </view>
+    </view>
+
+    <view class="pot-line">
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[4]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[4]}}">good</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[5]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[5]}}">thank</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[6]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[6]}}">again</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[7]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[7]}}">lion</view>
+      </view>
+    </view>
+
+    <view class="pot-line">
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[8]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[8]}}">avatar</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[9]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[9]}}">apple</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[10]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[10]}}">click</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower" hidden="{{!myWords[11]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[11]}}">banana</view>
       </view>
     </view>
   </view>

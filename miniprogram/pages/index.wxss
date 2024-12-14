@@ -1,9 +1,5 @@
 .blossom {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  /* margin-top: 30rpx; */
 }
 
 .help {
@@ -13,12 +9,58 @@
   border-radius: 100%;
   background-color: rgb(49, 119, 206);
   display: flex;
-  color: #fff;
-  left: 10rpx;
+  left: 30rpx;
   justify-content: center;
   align-items: center;
-  font-size: 30rpx;
+}
+
+.history {
+  position: absolute;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 100%;
+  background-color: rgb(49, 119, 206);
+  display: flex;
+  left: 120rpx;
+  justify-content: center;
+  align-items: center;
+}
+
+.history image,.help image {
+  height: 80%;
+}
+
+.word {
+  height: 60rpx;
+  min-width: 10rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40rpx;
   font-weight: bold;
+  color: rgb(112, 2, 2);
+  padding: 10rpx 20rpx;
+  background-color: #fff;
+  border-radius: 10rpx;
+  min-width: 100rpx;
+}
+
+.points {
+  position: absolute;
+  right: 30rpx;
+  top: 90rpx;
+  font-size: 30rpx;
+  background-color: #8B4513;
+  font-weight: bold;
+  border-radius: 6rpx;
+  color: #fff;
+  padding: 4rpx 12rpx;
+}
+
+.no-word {
+  font-weight: normal;
+  color: #b9b4b4;
+  font-size: 30rpx;
 }
 
 /* 花朵容器 */
@@ -26,31 +68,49 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  /* width: 600px;
-  height: 600px;
-  margin: auto; */
+  flex-direction: column;
+  margin-top: 60rpx;
+  position: relative;
 }
 
 /* 保持花朵容器大小为原样，并保证它的内容居中 */
 .kaikaikiki-flower {
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: 400rpx;
+  height: 400rpx;
+  margin-top: 20rpx;
 }
 
 /* 花瓣通用样式 */
 .petal {
   position: absolute;
-  width: 120px;
-  height: 120px;
+  width: 120rpx;
+  height: 120rpx;
   border-radius: 0 50% 60% 50%;
-  top: 200px;
-  left: 200px;
+  top: 200rpx;
+  left: 200rpx;
   transform-origin: 0 0;
   transform: skewX(25deg);
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+
+@keyframes rainbow-text {
+  0% {
+    color: white;
+  }
+  50% {
+    color: black;
+  }
+  100% {
+    color: white;
+  }
+}
+
+.bonus {
+  animation: rainbow-text 2s infinite;
 }
 
 .hovered {
@@ -60,32 +120,43 @@
 .petal .letter {
   transform: skewX(-25deg) rotate(calc(-1 * var(--rotate-angle)));
   display: inline-block;
-  font-size: 48px; /* 字母大小 */
+  font-size: 48rpx; /* 字母大小 */
   font-weight: bold;
   color: #fff;
+}
+
+.petal-letter-center {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  background-color: #795656;
 }
 
 .petal-wrap {
   position: relative;
   top: 0;
   left: 0;
-  transform-origin: 200px 200px;
+  transform-origin: 200rpx 200rpx;
 }
 
 /* 花心 */
 .flower-heart {
-  width: 110px;
-  height: 110px;
+  width: 110rpx;
+  height: 110rpx;
   border-radius: 50%;
   position: relative;
-  left: 200px;
-  top: 200px;
+  left: 200rpx;
+  top: 200rpx;
   transform: translate(-50%, -50%);
   background: rgb(255, 233, 92);
   z-index: 10;
   text-align: center;
   display: flex;
-  font-size: 48px;
+  font-size: 48rpx;
   font-weight: bold;
   justify-content: center;
   align-items: center;
@@ -137,65 +208,101 @@
   background: rgb(178, 140, 70);
 }
 
+/* .stand-container {
+  padding: 0rpx 20rpx;
+} */
+
 /* 花架部分 */
 .stand {
   display: flex;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
   min-height: 50%; /* 占屏幕下半部分 */
   margin: 0;
   width: 100%;
   position: relative;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* 小花盆 */
 .flower-pot {
-  position: relative;
-  width: 80px;
-  height: 60px;
+  position: absolute;
+  width: 60rpx;
+  height: 40rpx;
   background: #8B4513;
-  border-radius: 0 0 20px 20px;
-  box-shadow: inset 0 -10px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 0 0 20rpx 20rpx;
+  box-shadow: inset 0 -10rpx 10rpx rgba(0, 0, 0, 0.3);
+  bottom: 40rpx;
 }
 
 /* 花盆边缘 */
 .flower-pot::before {
   content: "";
   position: absolute;
-  top: -20px;
+  top: -20rpx;
   left: 0;
-  width: 100px;
-  height: 20px;
+  width: 80rpx;
+  height: 20rpx;
   background: #A0522D;
-  border-radius: 10px;
-  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2);
-  transform: translateX(-10px);
+  border-radius: 10rpx;
+  box-shadow: 0 5rpx 5rpx rgba(0, 0, 0, 0.2);
+  transform: translateX(-10rpx);
 }
 
 /* 土壤 */
 .soil {
   position: absolute;
-  top: -15px;
-  left: 10px;
-  width: 60px;
-  height: 10px;
+  top: -12rpx;
+  left: 0rpx;
+  width: 60rpx;
+  height: 8rpx;
   background: #5A3E36;
-  border-radius: 10px;
+  border-radius: 10rpx;
+}
+
+.pot-line {
+  position: relative;
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+}
+
+.blossom-word {
+  position: absolute;
+  bottom: 0;
+  color: rgb(47 27 16);
+  font-weight: 500;
+  background: #ffffff6e;
+  border-radius: 6rpx;
+  padding: 0rpx 6rpx;
+}
+
+.flower-with-pot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 160rpx;
+  width: 100rpx;
+  margin-bottom: 50rpx;
 }
 
 /* 小花朵 */
 .on-pot-flower {
-  font-size: 200px;
+  position: relative;
+  z-index: 10;
+  top: 46rpx;
 }
 
 /* 花瓣样式 */
 .on-pot-petal {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 30rpx;
+  height: 30rpx;
   border-radius: 0 50% 60% 50%;
-  top: 300px;
-  left: 300px;
+  top: 0rpx;
+  left: 0rpx;
   transform-origin: 0 0;
   transform: skewX(25deg);
   display: flex;
@@ -210,7 +317,7 @@
 .on-pot-petal .letter {
   transform: skewX(-25deg) rotate(calc(-1 * var(--rotate-angle)));
   display: inline-block;
-  font-size: 48px;
+  font-size: 48rpx;
   font-weight: bold;
   color: #fff;
 }
@@ -219,23 +326,23 @@
   position: absolute;
   top: 0;
   left: 0;
-  transform-origin: 300px 300px;
+  transform-origin: 0rpx 0rpx;
 }
 
 /* 小花心 */
 .on-pot-flower-heart {
-  width: 25px;
-  height: 25px;
+  width: 25rpx;
+  height: 25rpx;
   border-radius: 50%;
   position: absolute;
-  left: 300px;
-  top: 300px;
+  left: 0rpx;
+  top: 0rpx;
   transform: translate(-50%, -50%);
   background: rgb(255, 233, 92);
   z-index: 10;
   text-align: center;
   display: flex;
-  font-size: 48px;
+  font-size: 48rpx;
   font-weight: bold;
   justify-content: center;
   align-items: center;
@@ -285,4 +392,96 @@
 }
 .on-pot-petal-wrap:nth-child(6) .on-pot-petal {
   background: rgb(178, 140, 70);
+}
+
+.ad {
+  background-color: black;
+  margin-top: 30rpx;
+}
+
+.confirm {
+  display: flex;
+  width: 100%;
+  margin: 50rpx 0rpx;
+  justify-content: center;
+}
+
+
+.check {
+  width: 120rpx;
+  text-align: center;
+  background-color: #5cb75f;
+  border-radius: 6rpx;
+  padding: 10rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 60rpx;
+}
+
+.delete {
+  width: 120rpx;
+  text-align: center;
+  background-color: #b92020;
+  border-radius: 6rpx;
+  padding: 10rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+@keyframes blink {
+  0% {
+    filter: brightness(0.5)
+  }
+  /* 25% {
+    filter: brightness(0.6)
+  }
+  50% {
+    filter: brightness(0.7)
+  }
+  75% {
+    filter: brightness(0.8)
+  } */
+  100% {
+    filter: brightness(0.9)
+  }
+}
+
+.blink {
+  /* animation: blink 1s infinite; */
+  color: red;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10rpx);
+  }
+  50% {
+    transform: translateX(10rpx);
+  }
+  75% {
+    transform: translateX(-10rpx);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.shake {
+  animation: shake 0.8s ease-in-out 1;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: rotate 1s linear 1;
 }
