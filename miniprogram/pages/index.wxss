@@ -1,0 +1,288 @@
+.blossom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.help {
+  position: absolute;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 100%;
+  background-color: rgb(49, 119, 206);
+  display: flex;
+  color: #fff;
+  left: 10rpx;
+  justify-content: center;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+/* 花朵容器 */
+.kaikaikiki-flower-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* width: 600px;
+  height: 600px;
+  margin: auto; */
+}
+
+/* 保持花朵容器大小为原样，并保证它的内容居中 */
+.kaikaikiki-flower {
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+/* 花瓣通用样式 */
+.petal {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 0 50% 60% 50%;
+  top: 200px;
+  left: 200px;
+  transform-origin: 0 0;
+  transform: skewX(25deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hovered {
+  filter: brightness(0.8); /* 颜色变深 */
+}
+
+.petal .letter {
+  transform: skewX(-25deg) rotate(calc(-1 * var(--rotate-angle)));
+  display: inline-block;
+  font-size: 48px; /* 字母大小 */
+  font-weight: bold;
+  color: #fff;
+}
+
+.petal-wrap {
+  position: relative;
+  top: 0;
+  left: 0;
+  transform-origin: 200px 200px;
+}
+
+/* 花心 */
+.flower-heart {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  position: relative;
+  left: 200px;
+  top: 200px;
+  transform: translate(-50%, -50%);
+  background: rgb(255, 233, 92);
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  font-size: 48px;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 花瓣旋转（6瓣，每瓣60度） */
+.petal-wrap:nth-child(1) {
+  --rotate-angle: -34deg;
+  transform: rotate(-34deg);
+}
+.petal-wrap:nth-child(2) {
+  --rotate-angle: 26deg;
+  transform: rotate(26deg);
+}
+.petal-wrap:nth-child(3) {
+  --rotate-angle: 86deg;
+  transform: rotate(86deg);
+}
+.petal-wrap:nth-child(4) {
+  --rotate-angle: 146deg;
+  transform: rotate(146deg);
+}
+.petal-wrap:nth-child(5) {
+  --rotate-angle: 204deg;
+  transform: rotate(204deg);
+}
+.petal-wrap:nth-child(6) {
+  --rotate-angle: 266deg;
+  transform: rotate(266deg);
+}
+
+/* 花瓣颜色（可根据喜好修改） */
+.petal-wrap:nth-child(1) .petal {
+  background: rgb(218 131 207);
+}
+.petal-wrap:nth-child(2) .petal {
+  background: rgb(247 118 118);
+}
+.petal-wrap:nth-child(3) .petal {
+  background: rgb(121, 202, 153);
+}
+.petal-wrap:nth-child(4) .petal {
+  background: rgb(66, 218, 247);
+}
+.petal-wrap:nth-child(5) .petal {
+  background: rgb(49, 119, 206);
+}
+.petal-wrap:nth-child(6) .petal {
+  background: rgb(178, 140, 70);
+}
+
+/* 花架部分 */
+.stand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50%; /* 占屏幕下半部分 */
+  margin: 0;
+  width: 100%;
+  position: relative;
+}
+
+/* 小花盆 */
+.flower-pot {
+  position: relative;
+  width: 80px;
+  height: 60px;
+  background: #8B4513;
+  border-radius: 0 0 20px 20px;
+  box-shadow: inset 0 -10px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 花盆边缘 */
+.flower-pot::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100px;
+  height: 20px;
+  background: #A0522D;
+  border-radius: 10px;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.2);
+  transform: translateX(-10px);
+}
+
+/* 土壤 */
+.soil {
+  position: absolute;
+  top: -15px;
+  left: 10px;
+  width: 60px;
+  height: 10px;
+  background: #5A3E36;
+  border-radius: 10px;
+}
+
+/* 小花朵 */
+.on-pot-flower {
+  font-size: 200px;
+}
+
+/* 花瓣样式 */
+.on-pot-petal {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 0 50% 60% 50%;
+  top: 300px;
+  left: 300px;
+  transform-origin: 0 0;
+  transform: skewX(25deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.on-pot-hovered {
+  filter: brightness(0.8); /* 颜色变深 */
+}
+
+.on-pot-petal .letter {
+  transform: skewX(-25deg) rotate(calc(-1 * var(--rotate-angle)));
+  display: inline-block;
+  font-size: 48px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.on-pot-petal-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 300px 300px;
+}
+
+/* 小花心 */
+.on-pot-flower-heart {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  position: absolute;
+  left: 300px;
+  top: 300px;
+  transform: translate(-50%, -50%);
+  background: rgb(255, 233, 92);
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  font-size: 48px;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 小花瓣旋转 */
+.on-pot-petal-wrap:nth-child(1) {
+  --rotate-angle: -34deg;
+  transform: rotate(-34deg);
+}
+.on-pot-petal-wrap:nth-child(2) {
+  --rotate-angle: 26deg;
+  transform: rotate(26deg);
+}
+.on-pot-petal-wrap:nth-child(3) {
+  --rotate-angle: 86deg;
+  transform: rotate(86deg);
+}
+.on-pot-petal-wrap:nth-child(4) {
+  --rotate-angle: 146deg;
+  transform: rotate(146deg);
+}
+.on-pot-petal-wrap:nth-child(5) {
+  --rotate-angle: 204deg;
+  transform: rotate(204deg);
+}
+.on-pot-petal-wrap:nth-child(6) {
+  --rotate-angle: 266deg;
+  transform: rotate(266deg);
+}
+
+/* 小花瓣颜色 */
+.on-pot-petal-wrap:nth-child(1) .on-pot-petal {
+  background: rgb(218 131 207);
+}
+.on-pot-petal-wrap:nth-child(2) .on-pot-petal {
+  background: rgb(247 118 118);
+}
+.on-pot-petal-wrap:nth-child(3) .on-pot-petal {
+  background: rgb(121, 202, 153);
+}
+.on-pot-petal-wrap:nth-child(4) .on-pot-petal {
+  background: rgb(66, 218, 247);
+}
+.on-pot-petal-wrap:nth-child(5) .on-pot-petal {
+  background: rgb(49, 119, 206);
+}
+.on-pot-petal-wrap:nth-child(6) .on-pot-petal {
+  background: rgb(178, 140, 70);
+}

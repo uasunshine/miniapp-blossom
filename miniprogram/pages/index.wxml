@@ -1,0 +1,81 @@
+<view class="blossom">
+
+<view class="help">?</view>
+
+<!-- 上半部分 -->
+<view class="kaikaikiki-flower-container">
+  <view class="word"></view>
+  <view class="kaikaikiki-flower">
+      <view class="petal-wrap">
+          <view class="petal" hoverClass="hoverd">
+            <view class="petal-letter-one letter">T</view>
+          </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hoverClass="hoverd">
+          <view class="petal-letter-one letter">D</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hoverClass="hoverd">
+          <view class="petal-letter-one letter">E</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hoverClass="hoverd">
+          <view class="petal-letter-one letter">O</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hoverClass="hoverd">
+          <view class="petal-letter-one letter">I</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hoverClass="hoverd">
+          <view class="petal-letter-one letter">N</view>
+        </view>
+      </view>
+      <view class="flower-heart" hoverClass="hoverd">
+        <view class="petal-letter-one letter">L</view>
+      </view>
+  </view>
+</view>
+
+<!-- 花架 -->
+<view class="stand">
+  <view class="confirm">
+    <button>Check</button>
+  </view>
+  <view class="pot-line">
+    <view class="flower-with-pot">
+      <view class="on-pot-flower">
+        <view class="on-pot-petal-wrap">
+          <view class="on-pot-petal"></view>
+        </view>
+        <view class="on-pot-petal-wrap">
+          <view class="on-pot-petal"></view>
+        </view>
+        <view class="on-pot-petal-wrap">
+          <view class="on-pot-petal"></view>
+        </view>
+        <view class="on-pot-petal-wrap">
+          <view class="on-pot-petal"></view>
+        </view>
+        <view class="on-pot-petal-wrap">
+          <view class="on-pot-petal"></view>
+        </view>
+        <view class="on-pot-petal-wrap">
+          <view class="on-pot-petal"></view>
+        </view>
+        <view class="on-pot-flower-heart"></view>
+      </view>
+      <view class="flower-pot">
+        <view class="soil"></view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="ad"></view>
+</view>
