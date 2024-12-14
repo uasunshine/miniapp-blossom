@@ -225,6 +225,7 @@
   overflow: hidden;
 }
 
+
 /* 小花盆 */
 .flower-pot {
   position: absolute;
@@ -416,6 +417,10 @@
   font-weight: bold;
   color: #fff;
   margin-right: 60rpx;
+}
+
+.check.can-not-check {
+  background-color: #a2a2a2;
 }
 
 .delete {
