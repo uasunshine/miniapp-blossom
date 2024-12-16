@@ -1,0 +1,31 @@
+/* pages/help/index.wxss */
+.help-list {
+  margin-top: 30rpx;
+}
+
+.help-title {
+  color: #94325e;
+  font-weight: bold;
+  font-size: 50rpx;
+  margin-top: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.list-title {
+  color: #562f35;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin: 30rpx 0rpx;
+}
+
+.intro-help {
+  padding: 0rpx 30rpx;
+  background-color: #fff;
+  margin: 30rpx;
+  border-radius: 10rpx;
+}
+
+.list-item {
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}

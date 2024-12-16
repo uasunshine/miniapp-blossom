@@ -1,11 +1,13 @@
 <view class="blossom">
 
-<view class="help"><image src="/images/icons/help.svg" mode="scaleToFill"/></view>
+<view class="help" bind:tap="toHelp"><image src="/images/icons/help.svg" mode="scaleToFill"/></view>
 <view class="history"><image src="/images/icons/list.svg" mode="scaleToFill"/></view>
+<view class="user-head"><image src="/images/icons/avatar.svg" mode="scaleToFill"/></view>
 <!-- 上半部分 -->
 <view class="kaikaikiki-flower-container">
   <view class="word {{noWordClass}}">{{word}}</view>
-  <view class="points">90 POINTS</view>
+  <view class="points"><text>{{points}}</text>POINTS</view>
+  <view class="floating-number {{addPoints ? 'floating-number-animate' : ''}}">+{{addPoints}}</view>
   <view class="kaikaikiki-flower {{notRightClass}} {{hasFullterWord ? 'spin' : ''}}">
       <view class="petal-wrap">
           <view class="petal" hover-class="hovered" data-letter="{{letterOne}}" bind:tap="setLetter">
@@ -387,3 +389,13 @@
 
 <view class="ad"></view>
 </view>
+
+
+<!-- <view class="alert-shadow">
+
+  <view class="help-alert">
+    <view>每次挑战你可以组成12个单词</view>
+    <view>每次挑战你可以组成12个单词</view>
+    <view>每次挑战你可以组成12个单词</view>
+  </view>
+</view> -->

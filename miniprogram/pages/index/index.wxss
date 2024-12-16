@@ -21,12 +21,24 @@
   border-radius: 100%;
   background-color: rgb(49, 119, 206);
   display: flex;
-  left: 120rpx;
+  left: 110rpx;
   justify-content: center;
   align-items: center;
 }
 
-.history image,.help image {
+.user-head {
+  position: absolute;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 100%;
+  background-color: rgb(49, 119, 206);
+  display: flex;
+  left: 190rpx;
+  justify-content: center;
+  align-items: center;
+}
+
+.history image,.help image,.user-head image {
   height: 80%;
 }
 
@@ -55,6 +67,10 @@
   border-radius: 6rpx;
   color: #fff;
   padding: 4rpx 12rpx;
+}
+
+.points text{
+  margin-right: 12rpx;
 }
 
 .no-word {
@@ -489,4 +505,43 @@
 
 .spin {
   animation: rotate 1s linear 1;
+}
+
+.alert-shadow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f6f6f68a;
+  z-index: 99;
+}
+
+.floating-number {
+  position: absolute;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: rgb(247 118 118);
+  opacity: 0;
+  right: 140rpx;
+  top: 90rpx;
+}
+
+.floating-number-animate {
+  animation: floatUp 1.5s ease-in-out forwards;
+}
+
+/* 定义数字飘出的动画 */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0); /* 起始位置 */
+    opacity: 1; /* 初始可见 */
+  }
+  50% {
+    opacity: 1; /* 保持可见 */
+  }
+  100% {
+    transform: translateY(-50px); /* 向上移动 50px */
+    opacity: 0; /* 最终淡出 */
+  }
 }

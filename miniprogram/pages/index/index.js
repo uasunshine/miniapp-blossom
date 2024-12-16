@@ -4,6 +4,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    points: 0,
+    addPoints: 0,
     word: "Click Petals",
     noWordClass: "no-word",
     noCenterLetterClass: "",
@@ -588,20 +590,18 @@ Page({
     }
 
     // 判断是否有bonus字母
-    let bonusLetter = this.data.letters[this.data.bonusIndex]
+    let bonusLetter = this.data.letters[this.data.bonusIndex].toLowerCase()
     // 如果有，将bonus字母设为下个index
-    console.log(bonusLetter)
-    if (inputWord.includes(bonusLetter.toLowerCase())) {
+    if (inputWord.includes(bonusLetter)) {
       this.data.bonusIndex++
       if (this.data.bonusIndex > 5) {
         this.data.bonusIndex = 0
       }
-      console.log(this.data.bonusIndex)
     }
 
     // 判断是否全字母单词
     if (this.data.fullLetterWords.includes(inputWord)) {
-      this.data.hasFullterWord = true
+      this.hasFullterWord()
     }
     this.data.myWords.push(inputWord)
     this.data.word = "Click Petals"
@@ -612,9 +612,9 @@ Page({
       existsWordIndex: this.data.myWords.indexOf(inputWord),
       bonusIndex: this.data.bonusIndex,
       canCheck: false,
-      hasFullterWord: this.data.hasFullterWord
     })
-    this.alertExistsWord()
+    this.alertExistsWord() // 成功转圈
+    this.calculatePoints(inputWord, bonusLetter)
   },
 
   alertNoCenterLetter: function () {
@@ -648,5 +648,65 @@ Page({
         existsWordClass: ""
       })
     }, 1000);
+  },
+
+  hasFullterWord: function () {
+    this.setData({
+      hasFullterWord: true
+    })
+    setTimeout(() => {
+      this.setData({
+        hasFullterWord: false
+      })
+    }, 1000);
+  },
+
+  toHelp: function () {
+    wx.navigateTo({
+      url: '/pages/help/index',
+    })
+  },
+
+  calculatePoints: function (word, bonusLetter) {
+    let length = word.length
+    let points = 0
+
+    if (length == 4) {
+      points += 2
+    } else if (length == 5) {
+      points += 4
+    } else if (length == 6) {
+      points += 6
+    } else if (length >= 7) {
+      points += 12
+    }
+
+    // 多于7个字母的额外分数
+    if (length > 7) {
+      points += ((length - 7) * 3)
+    }
+
+    // 闪烁字母额外加分
+    for (let letter of word) {
+      if (letter == bonusLetter) {
+        points += 5
+      }
+    }
+
+    // 全字母单词额外加分
+    if (this.data.fullLetterWords.includes(word)) {
+      points += 7
+    }
+
+    this.data.points += points
+    this.setData({
+      points: this.data.points,
+      addPoints: points
+    })
+    setTimeout(() => {
+      this.setData({
+        addPoints: 0
+      })
+    }, 1500);
   }
 })

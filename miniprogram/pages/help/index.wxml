@@ -1,0 +1,20 @@
+<!--pages/help/index.wxml-->
+<view class="banner-ad"></view>
+
+<view class="intro-help">
+  <view class="help-title">花瓣单词挑战规则~~~</view>
+  <view class="help-list">
+    <view class="list-title">用花瓣上的字母创造单词</view>
+    <view class="list-item">• 单词必须至少包含 4 个字母</view>
+    <view class="list-item">• 单词必须使用中心字母</view>
+    <view class="list-item">• 单词可以多次使用相同的字母</view>
+    <view class="list-item">• 我们的单词表不包含专有名词、带连字符的单词或粗言秽语</view>
+  </view>
+  <view class="help-list">
+    <view class="list-title">通过创建 12 个单词来完成挑战，单词越长得分越高</view>
+    <view class="list-item">• 每个 4 个字母的单词得 2 分</view>
+    <view class="list-item">• 单词越长，得分越高：5 个字母 = 4 分，6 个字母 = 6 分，7 个字母 = 12 分，每个额外字母 = +3 分</view>
+    <view class="list-item">• 闪烁字母的花瓣是一个奖励字母，每次使用可额外获得 5 分</view>
+    <view class="list-item">• 每一次挑战至少包含一个“全字母单词”，即使用全部 7 个字母的单词。全字母单词可获得 7 分额外积分！</view>
+  </view>
+</view>
