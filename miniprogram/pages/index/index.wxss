@@ -97,6 +97,16 @@
   margin-top: 20rpx;
 }
 
+.win-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0);
+  z-index: 12;
+}
+
 /* 花瓣通用样式 */
 .petal {
   position: absolute;
@@ -507,6 +517,10 @@
   animation: rotate 1s linear 1;
 }
 
+.win-spin {
+  animation: rotate 3s linear infinite;
+}
+
 .alert-shadow {
   position: fixed;
   left: 0;
@@ -545,3 +559,4 @@
     opacity: 0; /* 最终淡出 */
   }
 }
+

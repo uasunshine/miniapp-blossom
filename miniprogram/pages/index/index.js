@@ -4,6 +4,10 @@ Page({
    * 页面的初始数据
    */
   data: {
+    clickAudioContext: null,
+    checkAudioContext: null,
+    winningAudioContext: null,
+    errorAudioContext: null,
     points: 0,
     addPoints: 0,
     word: "Click Petals",
@@ -461,14 +465,28 @@ Page({
     existsWordClass: "",
     existsWordIndex: -1,
     bonusIndex: 0,
-    canCheck: false
+    canCheck: false,
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({
+      clickAudioContext: wx.createInnerAudioContext(),
+      checkAudioContext: wx.createInnerAudioContext(),
+      winningAudioContext: wx.createInnerAudioContext(),
+      errorAudioContext: wx.createInnerAudioContext(),
+    });
 
+    // 设置音频文件路径
+    this.data.clickAudioContext.src = '/audios/click.mp3';
+    this.data.checkAudioContext.src = '/audios/check.mp3';
+    this.data.winningAudioContext.src = '/audios/winning.mp3';
+    this.data.errorAudioContext.src = '/audios/error.mp3';
+
+    // 在这里初始化节流变量
+    this.isThrottled = false;
   },
 
   /**
@@ -496,7 +514,9 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
-
+    if (this.data.clickAudioContext) this.data.clickAudioContext.destroy();
+    if (this.data.checkAudioContext) this.data.checkAudioContext.destroy();
+    if (this.data.winningAudioContext) this.data.winningAudioContext.destroy();
   },
 
   /**
@@ -526,6 +546,10 @@ Page({
     let that = this
     if (that.data.word == "Click Petals") {
       that.data.word = ""
+    }
+    if (that.data.word.length >= 19) {
+      this.alerterNotRightWord()
+      return;
     }
     that.data.word += letter
     if (that.data.word.length >= 4) {
@@ -582,6 +606,7 @@ Page({
     }
     
     if(this.data.myWords.includes(inputWord)) {
+      this.playErrorAudio()
       this.alertExistsWord()
       this.setData({
         existsWordIndex: this.data.myWords.indexOf(inputWord)
@@ -615,9 +640,17 @@ Page({
     })
     this.alertExistsWord() // 成功转圈
     this.calculatePoints(inputWord, bonusLetter)
+
+    if (this.data.myWords.length == 12) {
+      this.setData({
+        bonusIndex: null,
+      })
+      this.playWinningAudio()
+    }
   },
 
   alertNoCenterLetter: function () {
+    this.playErrorAudio()
     this.setData({
       noCenterLetterClass: "shake",
     })
@@ -629,6 +662,7 @@ Page({
   },
 
   alerterNotRightWord: function () {
+    this.playErrorAudio()
     this.setData({
       notRightClass: "shake",
     })
@@ -703,10 +737,29 @@ Page({
       points: this.data.points,
       addPoints: points
     })
+    this.playCheckAudio()
     setTimeout(() => {
       this.setData({
         addPoints: 0
       })
     }, 1500);
-  }
+  },
+
+  playClickAudio: function () {
+    const audioContext = this.data.clickAudioContext;
+    audioContext.stop(); // 停止当前播放的音效
+    audioContext.play(); // 重新播放音效
+  },
+
+  playCheckAudio: function () {
+    this.data.checkAudioContext.play()
+  },
+
+  playWinningAudio: function () {
+    this.data.winningAudioContext.play()
+  },
+
+  playErrorAudio: function () {
+    this.data.errorAudioContext.play()
+  },
 })

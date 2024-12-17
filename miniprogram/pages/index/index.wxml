@@ -8,7 +8,7 @@
   <view class="word {{noWordClass}}">{{word}}</view>
   <view class="points"><text>{{points}}</text>POINTS</view>
   <view class="floating-number {{addPoints ? 'floating-number-animate' : ''}}">+{{addPoints}}</view>
-  <view class="kaikaikiki-flower {{notRightClass}} {{hasFullterWord ? 'spin' : ''}}">
+  <view class="kaikaikiki-flower {{notRightClass}} {{hasFullterWord ? 'spin' : ''}} {{bonusIndex == null ? 'win-spin' : ''}}">
       <view class="petal-wrap">
           <view class="petal" hover-class="hovered" data-letter="{{letterOne}}" bind:tap="setLetter">
             <view class="petal-letter-one letter {{bonusIndex == 0 ? 'bonus' : ''}}">{{letterOne}}</view>
@@ -42,6 +42,7 @@
       <view class="flower-heart" hover-class="hovered" data-letter="{{letterCenter}}" bind:tap="setLetter">
         <view class="petal-letter-center letter {{noCenterLetterClass}}">{{letterCenter}}</view>
       </view>
+      <view class="win-shadow" hidden="{{bonusIndex!=null}}"></view>
   </view>
 </view>
 
@@ -54,7 +55,7 @@
     </view>
     <view class="pot-line">
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 0 ? existsWordClass : ''}}" hidden="{{!myWords[0]}}">
+        <view class="on-pot-flower {{existsWordIndex == 0 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[0]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -81,7 +82,7 @@
         <view class="blossom-word" hidden="{{!myWords[0]}}">{{myWords[0]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 1 ? existsWordClass : ''}}" hidden="{{!myWords[1]}}">
+        <view class="on-pot-flower {{existsWordIndex == 1 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[1]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -108,7 +109,7 @@
         <view class="blossom-word" hidden="{{!myWords[1]}}">{{myWords[1]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 2 ? existsWordClass : ''}}" hidden="{{!myWords[2]}}">
+        <view class="on-pot-flower {{existsWordIndex == 2 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[2]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -135,7 +136,7 @@
         <view class="blossom-word" hidden="{{!myWords[2]}}">{{myWords[2]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 3 ? existsWordClass : ''}}" hidden="{{!myWords[3]}}">
+        <view class="on-pot-flower {{existsWordIndex == 3 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[3]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -165,7 +166,7 @@
 
     <view class="pot-line">
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 4 ? existsWordClass : ''}}" hidden="{{!myWords[4]}}">
+        <view class="on-pot-flower {{existsWordIndex == 4 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[4]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -192,7 +193,7 @@
         <view class="blossom-word" hidden="{{!myWords[4]}}">{{myWords[4]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 5 ? existsWordClass : ''}}" hidden="{{!myWords[5]}}">
+        <view class="on-pot-flower {{existsWordIndex == 5 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[5]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -219,7 +220,7 @@
         <view class="blossom-word" hidden="{{!myWords[5]}}">{{myWords[5]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 6 ? existsWordClass : ''}}" hidden="{{!myWords[6]}}">
+        <view class="on-pot-flower {{existsWordIndex == 6 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[6]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -246,7 +247,7 @@
         <view class="blossom-word" hidden="{{!myWords[6]}}">{{myWords[6]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 7 ? existsWordClass : ''}}" hidden="{{!myWords[7]}}">
+        <view class="on-pot-flower {{existsWordIndex == 7 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[7]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -276,7 +277,7 @@
 
     <view class="pot-line">
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 8 ? existsWordClass : ''}}" hidden="{{!myWords[8]}}">
+        <view class="on-pot-flower {{existsWordIndex == 8 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[8]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -303,7 +304,7 @@
         <view class="blossom-word" hidden="{{!myWords[8]}}">{{myWords[8]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 9 ? existsWordClass : ''}}" hidden="{{!myWords[9]}}">
+        <view class="on-pot-flower {{existsWordIndex == 9 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[9]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -330,7 +331,7 @@
         <view class="blossom-word" hidden="{{!myWords[9]}}">{{myWords[9]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 10 ? existsWordClass : ''}}" hidden="{{!myWords[10]}}">
+        <view class="on-pot-flower {{existsWordIndex == 10 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[10]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
@@ -357,7 +358,7 @@
         <view class="blossom-word" hidden="{{!myWords[10]}}">{{myWords[10]}}</view>
       </view>
       <view class="flower-with-pot">
-        <view class="on-pot-flower {{existsWordIndex == 11 ? existsWordClass : ''}}" hidden="{{!myWords[11]}}">
+        <view class="on-pot-flower {{existsWordIndex == 11 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[11]}}">
           <view class="on-pot-petal-wrap">
             <view class="on-pot-petal"></view>
           </view>
