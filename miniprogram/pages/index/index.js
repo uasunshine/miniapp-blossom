@@ -466,6 +466,9 @@ Page({
     existsWordIndex: -1,
     bonusIndex: 0,
     canCheck: false,
+    sound: true,
+    showWinAlert: false,
+    showRankType: false
   },
 
   /**
@@ -641,11 +644,8 @@ Page({
     this.alertExistsWord() // 成功转圈
     this.calculatePoints(inputWord, bonusLetter)
 
-    if (this.data.myWords.length == 12) {
-      this.setData({
-        bonusIndex: null,
-      })
-      this.playWinningAudio()
+    if (this.data.myWords.length == 1) {
+      this.showWinAlert()
     }
   },
 
@@ -752,14 +752,81 @@ Page({
   },
 
   playCheckAudio: function () {
-    this.data.checkAudioContext.play()
+    if (this.data.sound) {
+      this.data.checkAudioContext.play()
+    }
   },
 
   playWinningAudio: function () {
-    this.data.winningAudioContext.play()
+    if (this.data.sound) {
+      this.data.winningAudioContext.play()
+    }
   },
 
   playErrorAudio: function () {
-    this.data.errorAudioContext.play()
+    if (this.data.sound) {
+      this.data.errorAudioContext.play()
+    }
   },
+
+  switchSound: function () {
+    this.data.sound = !this.data.sound
+    if (!this.data.sound) { 
+      this.data.winningAudioContext.stop()
+    }
+    this.setData({
+      sound: this.data.sound
+    })
+  },
+
+  closeWinAlert: function () {
+    this.setData({
+      showWinAlert: false,
+    })
+    wx.setNavigationBarColor({
+      frontColor: '#000000',  // 状态栏文字颜色，白色
+      backgroundColor: '#F6F6F6', // 透明度一致的背景色
+    });
+  },
+
+  stopBubble() {
+    return; // 阻止事件冒泡
+  },
+
+  showWinAlertNoAudio: function () {
+    this.setData({
+      showWinAlert: true
+    })
+    wx.setNavigationBarColor({
+      frontColor: '#000000',  // 状态栏文字颜色，白色
+      backgroundColor: '#b8b8b8', // 透明度一致的背景色
+    });
+  },
+
+  showWinAlert: function () {
+    setTimeout(() => {
+      this.setData({
+        bonusIndex: null,
+        showWinAlert: true
+      })
+      wx.setNavigationBarColor({
+        frontColor: '#000000',  // 状态栏文字颜色，白色
+        backgroundColor: '#b8b8b8', // 透明度一致的背景色
+      });
+      this.playWinningAudio()
+    }, 500);
+  },
+
+  switchRankType: function () {
+    this.data.showRankType = !this.data.showRankType
+    this.setData({
+      showRankType: this.data.showRankType
+    })
+  },
+
+  showRankings: function name() {
+    wx.navigateTo({
+      url: '/pages/rankings/index',
+    })
+  }
 })

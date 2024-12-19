@@ -38,7 +38,23 @@
   align-items: center;
 }
 
-.history image,.help image,.user-head image {
+.sound {
+  position: absolute;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 100%;
+  background-color: rgb(49, 119, 206);
+  display: flex;
+  left: 270rpx;
+  justify-content: center;
+  align-items: center;
+}
+
+.history image,
+.help image,
+.user-head image,
+.sound image
+ {
   height: 80%;
 }
 
@@ -85,7 +101,7 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  margin-top: 60rpx;
+  margin-top: 100rpx;
   position: relative;
 }
 
@@ -433,6 +449,13 @@
   justify-content: center;
 }
 
+.confirm-after-win {
+  display: flex;
+  width: 100%;
+  margin: 50rpx 0rpx;
+  justify-content: center;
+}
+
 
 .check {
   width: 120rpx;
@@ -440,6 +463,17 @@
   background-color: #5cb75f;
   border-radius: 6rpx;
   padding: 10rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 60rpx;
+}
+
+.rank-confirm-list {
+  min-width: 120rpx;
+  text-align: center;
+  background-color: #5cb75f;
+  border-radius: 6rpx;
+  padding: 10rpx 20rpx;
   font-weight: bold;
   color: #fff;
   margin-right: 60rpx;
@@ -527,7 +561,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  background-color: #f6f6f68a;
+  background-color: #00000040;
   z-index: 99;
 }
 
@@ -560,3 +594,292 @@
   }
 }
 
+
+
+
+
+
+/** winning弹窗样式**/
+.win-alert {
+  margin: 50rpx;
+  background-color: #f6f6f6;
+  position: relative;
+  top: 10%;
+  border-radius: 30rpx;
+  padding-bottom: 130rpx;
+}
+.win-alert-points {    
+  position: relative;
+  left: 50%;
+}
+
+.win-kaikaikiki-flower {
+  
+}
+.win-petal {
+  position: absolute;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 0 50% 60% 50%;
+  top: 0rpx;
+  left: 0rpx;
+  transform-origin: 0 0;
+  transform: skewX(25deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.win-petal-wrap {
+  position: relative;
+  top: 0;
+  left: 0;
+  transform-origin: 0rpx 0rpx;
+}
+
+
+.win-petal-wrap:nth-child(1) .win-petal {
+  background: rgb(218 131 207);
+}
+.win-petal-wrap:nth-child(2) .win-petal {
+  background: rgb(247 118 118);
+}
+.win-petal-wrap:nth-child(3) .win-petal {
+  background: rgb(121, 202, 153);
+}
+.win-petal-wrap:nth-child(4) .win-petal {
+  background: rgb(66, 218, 247);
+}
+.win-petal-wrap:nth-child(5) .win-petal {
+  background: rgb(49, 119, 206);
+}
+.win-petal-wrap:nth-child(6) .win-petal {
+  background: rgb(178, 140, 70);
+}
+
+.win-petal-wrap:nth-child(1) {
+  --rotate-angle: -34deg;
+  transform: rotate(-34deg);
+}
+.win-petal-wrap:nth-child(2) {
+  --rotate-angle: 26deg;
+  transform: rotate(26deg);
+}
+.win-petal-wrap:nth-child(3) {
+  --rotate-angle: 86deg;
+  transform: rotate(86deg);
+}
+.win-petal-wrap:nth-child(4) {
+  --rotate-angle: 146deg;
+  transform: rotate(146deg);
+}
+.win-petal-wrap:nth-child(5) {
+  --rotate-angle: 204deg;
+  transform: rotate(204deg);
+}
+.win-petal-wrap:nth-child(6) {
+  --rotate-angle: 266deg;
+  transform: rotate(266deg);
+}
+.win-flower-heart {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  position: relative;
+  left: 0rpx;
+  top: 0rpx;
+  transform: translate(-50%, -50%);
+  background: rgb(255, 233, 92);
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  font-size: 48rpx;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+  color: rgb(47 27 16);
+}
+
+@keyframes rotate-one {
+  0% {
+    transform: rotate(-34deg);
+  }
+  100% {
+    transform: rotate(326deg);
+  }
+}
+
+.win-one-spin {
+  animation: rotate-one 3s linear infinite;
+}
+
+@keyframes rotate-two {
+  0% {
+    transform: rotate(26deg);
+  }
+  100% {
+    transform: rotate(386deg);
+  }
+}
+
+.win-two-spin {
+  animation: rotate-two 3s linear infinite;
+}
+
+@keyframes rotate-three {
+  0% {
+    transform: rotate(86deg);
+  }
+  100% {
+    transform: rotate(446deg);
+  }
+}
+
+.win-three-spin {
+  animation: rotate-three 3s linear infinite;
+}
+
+@keyframes rotate-four {
+  0% {
+    transform: rotate(146deg);
+  }
+  100% {
+    transform: rotate(506deg);
+  }
+}
+
+.win-four-spin {
+  animation: rotate-four 3s linear infinite;
+}
+
+@keyframes rotate-five {
+  0% {
+    transform: rotate(204deg);
+  }
+  100% {
+    transform: rotate(564deg);
+  }
+}
+
+.win-five-spin {
+  animation: rotate-five 3s linear infinite;
+}
+
+@keyframes rotate-six {
+  0% {
+    transform: rotate(266deg);
+  }
+  100% {
+    transform: rotate(626deg);
+  }
+}
+
+.win-six-spin {
+  animation: rotate-six 3s linear infinite;
+}
+
+.congratulations {
+  text-align: center;
+  margin-top: 10rpx;
+}
+
+.congratulations text {
+  background-color: #562f35;
+  padding: 10rpx 20rpx;
+  border-radius: 10rpx;
+  font-weight: bold;
+  color: #fff;
+  font-size: 36rpx;
+}
+
+.rank-list {
+  margin: 50rpx 18rpx 30rpx 18rpx;
+  background-color: #f6f6f6;
+}
+
+.rank-item {
+  padding: 20rpx 16rpx;
+  justify-content: space-between;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  display: flex;
+  align-items: center;
+  border-radius: 10rpx;
+  position: relative;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.rank-item image {
+  width: 60rpx;
+  height: 60rpx;
+  margin-right: 16rpx;
+  border-radius: 8rpx;
+}
+
+.rank-top-user {
+  display: flex;
+  align-items: center;
+}
+
+.rank-user-name {
+  font-size: 28rpx;
+}
+
+.rank-item image.crown {
+  position: absolute;
+  top: -10rpx;
+  transform: rotate(-35deg);
+  left: -8rpx;
+  z-index: 10;
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.rank-user-no {
+  font-size: 32rpx;
+}
+
+.rank-user-points {
+  font-size: 28rpx;
+}
+
+.rank-confirm {
+  display: flex;
+  justify-content: space-evenly;
+  position: absolute;
+  bottom: 20rpx;
+  width: 100%;
+  height: 100rpx;
+  align-items: center;
+}
+
+.rank-confirm-done {
+  min-width: 120rpx;
+  text-align: center;
+  background-color: #5cb75f;
+  border-radius: 6rpx;
+  padding: 10rpx 20rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.rank-confirm-replay {
+  min-width: 120rpx;
+  text-align: center;
+  background-color: #b92020;
+  border-radius: 6rpx;
+  padding: 10rpx 20rpx;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+
+
+.rank-confirm-replay image {
+  max-width: 40rpx;
+  max-height: 40rpx;
+  margin-right: 2rpx;
+}

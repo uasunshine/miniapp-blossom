@@ -28,4 +28,132 @@
 .list-item {
   margin-bottom: 20rpx;
   font-weight: 500;
+  position: relative;
+  min-height: 50rpx;
+}
+
+.on-pot-flower {
+  position: relative;
+  z-index: 10;
+}
+
+/* 花瓣样式 */
+.on-pot-petal {
+  position: absolute;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 0 50% 60% 50%;
+  top: 0rpx;
+  left: 0rpx;
+  transform-origin: 0 0;
+  transform: skewX(25deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.on-pot-hovered {
+  filter: brightness(0.8); /* 颜色变深 */
+}
+
+.on-pot-petal .letter {
+  transform: skewX(-25deg) rotate(calc(-1 * var(--rotate-angle)));
+  display: inline-block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.on-pot-petal-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0rpx 0rpx;
+}
+
+/* 小花心 */
+.on-pot-flower-heart {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  /* position: absolute; */
+  left: 0rpx;
+  top: 0rpx;
+  transform: translate(-50%, -50%);
+  background: rgb(255, 233, 92);
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  font-size: 48rpx;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+}
+
+.flower-with-pot {
+  position: absolute;
+  top: 22rpx;
+  left: 16rpx;
+  animation: rotate 3s linear infinite;
+  width: 0rpx;
+  height: 0rpx;
+}
+
+/* 小花瓣旋转 */
+.on-pot-petal-wrap:nth-child(1) {
+  --rotate-angle: -34deg;
+  transform: rotate(-34deg);
+}
+.on-pot-petal-wrap:nth-child(2) {
+  --rotate-angle: 26deg;
+  transform: rotate(26deg);
+}
+.on-pot-petal-wrap:nth-child(3) {
+  --rotate-angle: 86deg;
+  transform: rotate(86deg);
+}
+.on-pot-petal-wrap:nth-child(4) {
+  --rotate-angle: 146deg;
+  transform: rotate(146deg);
+}
+.on-pot-petal-wrap:nth-child(5) {
+  --rotate-angle: 204deg;
+  transform: rotate(204deg);
+}
+.on-pot-petal-wrap:nth-child(6) {
+  --rotate-angle: 266deg;
+  transform: rotate(266deg);
+}
+
+/* 小花瓣颜色 */
+.on-pot-petal-wrap:nth-child(1) .on-pot-petal {
+  background: rgb(218 131 207);
+}
+.on-pot-petal-wrap:nth-child(2) .on-pot-petal {
+  background: rgb(247 118 118);
+}
+.on-pot-petal-wrap:nth-child(3) .on-pot-petal {
+  background: rgb(121, 202, 153);
+}
+.on-pot-petal-wrap:nth-child(4) .on-pot-petal {
+  background: rgb(66, 218, 247);
+}
+.on-pot-petal-wrap:nth-child(5) .on-pot-petal {
+  background: rgb(49, 119, 206);
+}
+.on-pot-petal-wrap:nth-child(6) .on-pot-petal {
+  background: rgb(178, 140, 70);
+}
+
+.intro-text {
+  margin-left: 40rpx;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

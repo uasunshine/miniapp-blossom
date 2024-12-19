@@ -3,6 +3,8 @@
 <view class="help" bind:tap="toHelp"><image src="/images/icons/help.svg" mode="scaleToFill"/></view>
 <view class="history"><image src="/images/icons/list.svg" mode="scaleToFill"/></view>
 <view class="user-head"><image src="/images/icons/avatar.svg" mode="scaleToFill"/></view>
+<view class="sound" bind:tap="switchSound"><image src="{{sound ? '/images/icons/sound.svg' : '/images/icons/no_sound.svg'}}" mode="scaleToFill"/></view>
+
 <!-- 上半部分 -->
 <view class="kaikaikiki-flower-container">
   <view class="word {{noWordClass}}">{{word}}</view>
@@ -49,9 +51,16 @@
 <!-- 花架 -->
 <view class="stand-container">
   <view class="stand">
-    <view class="confirm">
+    <view class="confirm" hidden="{{bonusIndex == null}}">
       <view class="check {{canCheck ? '' : 'can-not-check'}}" bind:tap="check" disabled="{{canCheck}}" hover-class="hoverd">Check</view>
       <view class="delete" bind:tap="deleteLetter">Delete</view>
+    </view>
+    <view class="confirm-after-win" hidden="{{bonusIndex != null}}">
+      <view class="rank-confirm-list" bind:tap="showRankings" hover-class="hoverd">Rankings</view>
+      <view class="rank-confirm-replay" bind:tap="deleteLetter">
+        <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
+        Try Again
+      </view>
     </view>
     <view class="pot-line">
       <view class="flower-with-pot">
@@ -392,11 +401,82 @@
 </view>
 
 
-<!-- <view class="alert-shadow">
+<view class="alert-shadow" bind:tap="closeWinAlert" hidden="{{!showWinAlert}}">
 
-  <view class="help-alert">
-    <view>每次挑战你可以组成12个单词</view>
-    <view>每次挑战你可以组成12个单词</view>
-    <view>每次挑战你可以组成12个单词</view>
+  <view class="win-alert" catch:tap="stopBubble">
+    <view class="win-alert-points">
+      <view class="win-kaikaikiki-flower">
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-one-spin'}}">
+            <view class="win-petal">
+            </view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-two-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-three-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-four-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-five-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-six-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-flower-heart">398</view>
+      </view>
+    </view>
+    <view class="congratulations"><text>Congratulations!!!</text></view>
+
+    <view class="rank-list">
+      <view class="rank-item">
+        <view class="rank-top-user">
+          <image src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
+          <text class="rank-user-name">你是阳光☀️</text>
+        </view>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 1</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">850 POINTS</text>
+        <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
+      </view>
+
+      <view class="rank-item">
+        <view class="rank-top-user">
+          <image src="https://thirdwx.qlogo.cn/mmopen/vi_32/nichhjbDOiczYYvfxG16wd8jO43k3GwNDU2SyREZhN77H2xgsBgZ84UdOSgmmibibXVSlnMG38NUAAzwUgRAG8GkjSqZf03PxRUmAy5pPlmPCGo/132" mode=""/>
+          <text class="rank-user-name">BB🐷</text>
+        </view>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 2</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">790 POINTS</text>
+        <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
+      </view>
+
+      <view class="rank-item">
+        <view class="rank-top-user">
+          <image src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
+          <text class="rank-user-name">是皮克传的吧</text>
+        </view>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 3</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">750 POINTS</text>
+        <image class="crown" src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
+      </view>
+
+      <view class="rank-item">
+        <view class="rank-top-user">
+          <image src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
+          <text class="rank-user-name">不回去了</text>
+        </view>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 85</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">98 POINTS</text>
+      </view>
+    </view>
+
+    <view class="rank-confirm">
+      <view class="rank-confirm-done" catch:tap="closeWinAlert">Done</view>
+      <view class="rank-confirm-replay">
+        <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
+        Try Again
+      </view>
+    </view>
   </view>
-</view> -->
+</view>
