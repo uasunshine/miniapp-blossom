@@ -2,7 +2,7 @@
 
 <view class="help" bind:tap="toHelp"><image src="/images/icons/help.svg" mode="scaleToFill"/></view>
 <view class="history" bind:tap="toHistory"><image src="/images/icons/list.svg" mode="scaleToFill"/></view>
-<view class="user-head"><button open-type="share"><image src="/images/icons/avatar.svg" mode="scaleToFill"/></button></view>
+<view class="user-head"><image src="/images/icons/invite.svg" mode="scaleToFill"/><button open-type="share"></button></view>
 <view class="sound" bind:tap="switchSound"><image src="{{sound ? '/images/icons/sound.svg' : '/images/icons/no_sound.svg'}}" mode="scaleToFill"/></view>
 
 <!-- 上半部分 -->

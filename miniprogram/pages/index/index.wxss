@@ -50,9 +50,21 @@
   align-items: center;
 }
 
+.user-head image {
+  height: 80%;
+  position: absolute;
+  max-width: 50rpx;
+}
+
+.user-head button {
+  background: transparent;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 100%;
+}
+
 .history image,
 .help image,
-.user-head image,
 .sound image
  {
   height: 80%;
