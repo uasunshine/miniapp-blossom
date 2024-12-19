@@ -1,2 +1,74 @@
-<!--pages/rankings/index.wxml-->
-<text>pages/rankings/index.wxml</text>
+<!-- 广告位预留 -->
+<!-- <view class="ad"></view> -->
+
+<!-- 当前排名前100名 -->
+<view class="ranking-list">
+  <view class="ranking-list-container">
+    <view class="ranking-list-item">
+      <view class="ranking-user">
+        <text class="ranking-no">1st</text>
+        <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
+        <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
+        <text class="rank-user-name">不回去了☀️</text>
+      </view>
+      <view class="ranking-date">
+        <text class="ranking-score">80 SCORE</text>
+      </view>
+    </view>
+    <view class="ranking-list-item">
+      <view class="ranking-user">
+        <text class="ranking-no">1st</text>
+        <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
+        <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
+        <text class="rank-user-name">是皮卡传的吧⚽️</text>
+      </view>
+      <view class="ranking-date">
+        <text class="ranking-score">68 SCORE</text>
+      </view>
+    </view>
+    <view class="ranking-list-item">
+      <view class="ranking-user">
+        <text class="ranking-no">1st</text>
+        <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
+        <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
+        <text class="rank-user-name">不回去了哈哈哈哈我也不想说啥我的</text>
+      </view>
+      <view class="ranking-date">
+        <text class="ranking-score">80 SCORE</text>
+      </view>
+    </view>
+    <view class="ranking-list-item">
+      <view class="ranking-user">
+        <text class="ranking-no">1st</text>
+        <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
+        <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
+        <text class="rank-user-name">是皮卡传的吧</text>
+      </view>
+      <view class="ranking-date">
+        <text class="ranking-score">68 SCORE</text>
+      </view>
+    </view>
+    <view class="ranking-list-item">
+      <view class="ranking-user">
+        <text class="ranking-no">1st</text>
+        <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
+        <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
+        <text class="rank-user-name">不回去了</text>
+      </view>
+      <view class="ranking-date">
+        <text class="ranking-score">80 SCORE</text>
+      </view>
+    </view>
+    <view class="ranking-list-item">
+      <view class="ranking-user">
+        <text class="ranking-no">1st</text>
+        <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
+        <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
+        <text class="rank-user-name">是皮卡传的吧</text>
+      </view>
+      <view class="ranking-date">
+        <text class="ranking-score">68 SCORE</text>
+      </view>
+    </view>
+  </view>
+</view>

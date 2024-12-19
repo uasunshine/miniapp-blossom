@@ -16,4 +16,32 @@ App({
 
     this.globalData = {};
   },
+
+  formatRank: function (rank) {
+    // 确保输入是数字
+    if (typeof rank !== 'number' || !Number.isInteger(rank)) {
+      throw new Error('Input must be an integer.');
+    }
+
+    // 获取个位数和十位数
+    const lastDigit = rank % 10;
+    const lastTwoDigits = rank % 100;
+
+    // 处理特殊情况 (11th, 12th, 13th)
+    if (lastTwoDigits >= 11 && lastTwoDigits <= 13) {
+      return `${rank}th`;
+    }
+
+    // 根据个位数添加后缀
+    switch (lastDigit) {
+      case 1:
+        return `${rank}st`;
+      case 2:
+        return `${rank}nd`;
+      case 3:
+        return `${rank}rd`;
+      default:
+        return `${rank}th`;
+    }
+  }
 });

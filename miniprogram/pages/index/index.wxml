@@ -1,14 +1,14 @@
 <view class="blossom">
 
 <view class="help" bind:tap="toHelp"><image src="/images/icons/help.svg" mode="scaleToFill"/></view>
-<view class="history"><image src="/images/icons/list.svg" mode="scaleToFill"/></view>
-<view class="user-head"><image src="/images/icons/avatar.svg" mode="scaleToFill"/></view>
+<view class="history" bind:tap="toHistory"><image src="/images/icons/list.svg" mode="scaleToFill"/></view>
+<view class="user-head"><button open-type="share"><image src="/images/icons/avatar.svg" mode="scaleToFill"/></button></view>
 <view class="sound" bind:tap="switchSound"><image src="{{sound ? '/images/icons/sound.svg' : '/images/icons/no_sound.svg'}}" mode="scaleToFill"/></view>
 
 <!-- 上半部分 -->
 <view class="kaikaikiki-flower-container">
   <view class="word {{noWordClass}}">{{word}}</view>
-  <view class="points"><text>{{points}}</text>POINTS</view>
+  <view class="points"><text>{{points}}</text>SCORE</view>
   <view class="floating-number {{addPoints ? 'floating-number-animate' : ''}}">+{{addPoints}}</view>
   <view class="kaikaikiki-flower {{notRightClass}} {{hasFullterWord ? 'spin' : ''}} {{bonusIndex == null ? 'win-spin' : ''}}">
       <view class="petal-wrap">
@@ -59,7 +59,7 @@
       <view class="rank-confirm-list" bind:tap="showRankings" hover-class="hoverd">Rankings</view>
       <view class="rank-confirm-replay" bind:tap="deleteLetter">
         <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
-        Try Again
+        Replay
       </view>
     </view>
     <view class="pot-line">
@@ -434,10 +434,10 @@
       <view class="rank-item">
         <view class="rank-top-user">
           <image src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
-          <text class="rank-user-name">你是阳光☀️</text>
+          <text class="rank-user-name">不回去了哈哈哈哈我也不想说啥我的</text>
         </view>
-        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 1</text>
-        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">850 POINTS</text>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">1st</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">850 SCORE</text>
         <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
       </view>
 
@@ -446,8 +446,8 @@
           <image src="https://thirdwx.qlogo.cn/mmopen/vi_32/nichhjbDOiczYYvfxG16wd8jO43k3GwNDU2SyREZhN77H2xgsBgZ84UdOSgmmibibXVSlnMG38NUAAzwUgRAG8GkjSqZf03PxRUmAy5pPlmPCGo/132" mode=""/>
           <text class="rank-user-name">BB🐷</text>
         </view>
-        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 2</text>
-        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">790 POINTS</text>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">2nd</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">790 SCORE</text>
         <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
       </view>
 
@@ -456,8 +456,8 @@
           <image src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
           <text class="rank-user-name">是皮克传的吧</text>
         </view>
-        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 3</text>
-        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">750 POINTS</text>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">3rd</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">750 SCORE</text>
         <image class="crown" src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
       </view>
 
@@ -467,7 +467,7 @@
           <text class="rank-user-name">不回去了</text>
         </view>
         <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 85</text>
-        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">98 POINTS</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">98 SCORE</text>
       </view>
     </view>
 
@@ -475,7 +475,7 @@
       <view class="rank-confirm-done" catch:tap="closeWinAlert">Done</view>
       <view class="rank-confirm-replay">
         <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
-        Try Again
+        Replay
       </view>
     </view>
   </view>

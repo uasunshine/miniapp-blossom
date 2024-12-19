@@ -1,0 +1,116 @@
+<!-- 广告位预留 -->
+<!-- <view class="ad"></view> -->
+
+<!-- 看过去10天的 -->
+<view class="history-list">
+  <view class="history-list-container">
+    <view class="history-list-item">
+      <view class="history-flower-date">
+        <view class="flower-with-pot">
+          <view class="on-pot-flower" >
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-flower-heart"></view>
+          </view>
+        </view> 
+        <view class="history-date">
+          <text class="ranking-date">12月2号</text> 
+          <!-- <text class="ranking-no">No.1</text>  -->
+          <text class="ranking-score">80 SCORE</text>
+          <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/></view>
+      </view>
+      <view class="history-list-item-btn">
+        <!-- <view class="try-it">Play</view> -->
+        <view class="replay"><image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>Replay</view>
+      </view>
+    </view>
+    <view class="history-list-item">
+      <view class="history-flower-date">
+        <view class="flower-with-pot">
+          <view class="on-pot-flower" >
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-flower-heart"></view>
+          </view>
+        </view> 
+        <view class="history-date">
+        <text class="ranking-date">12月2号</text> 
+        <text class="ranking-no">No.1</text> 
+        <!-- <text class="ranking-score">80 SCORE</text> -->
+        <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/></view>
+      </view>
+      <view class="history-list-item-btn">
+        <!-- <view class="try-it">Play</view> -->
+        <view class="replay"><image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>Replay</view>
+      </view>
+    </view>
+    <view class="history-list-item">
+      <view class="history-flower-date">
+        <view class="flower-with-pot">
+          <view class="on-pot-flower" >
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-petal-wrap">
+              <view class="on-pot-petal"></view>
+            </view>
+            <view class="on-pot-flower-heart"></view>
+          </view>
+        </view> 
+        <view class="history-date">
+        <text class="ranking-date">12月2号</text> 
+        <text class="ranking-no" catch:tap="switchRankType" hidden="{{showRankType}}">No. 1</text> 
+        <text class="ranking-score" catch:tap="switchRankType" hidden="{{!showRankType}}">80 SCORE</text>
+        <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/></view>
+      </view>
+      <view class="history-list-item-btn">
+        <view class="try-it">Play</view>
+        <!-- <view class="replay"><image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>Replay</view> -->
+      </view>
+    </view>
+  </view>
+</view>

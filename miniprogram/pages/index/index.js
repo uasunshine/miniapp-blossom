@@ -540,7 +540,17 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage() {
+    // 获取当前页面的参数（例如页面路径+query参数）
+    const currentPage = getCurrentPages();
+    console.log(currentPage)
+    const pagePath = currentPage[currentPage.length - 1].route; // 当前页面的路径
+    const params = `param=ok`; // 自定义参数
 
+    return {
+      title: '我发现了一个有趣的内容！',
+      path: `${pagePath}?${params}`, // 带有自定义参数的页面路径
+      imageUrl: '', // 可以设置分享图
+    };
   },
 
 
@@ -824,9 +834,15 @@ Page({
     })
   },
 
-  showRankings: function name() {
+  showRankings: function () {
     wx.navigateTo({
       url: '/pages/rankings/index',
     })
-  }
+  },
+
+  toHistory: function () {
+    wx.navigateTo({
+      url: '/pages/history/index',
+    })
+  },
 })
