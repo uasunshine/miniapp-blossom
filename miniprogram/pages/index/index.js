@@ -1,4 +1,6 @@
 // pages/index.js
+const app = getApp()
+
 Page({
   /**
    * 页面的初始数据
@@ -14,453 +16,17 @@ Page({
     noWordClass: "no-word",
     noCenterLetterClass: "",
     notRightClass: "",
-    letterCenter: "O",
-    letterOne: "E",
-    letterTwo: "L",
-    letterThree: "P",
-    letterFour: "R",
-    letterFive: "S",
-    letterSix: "V",
-    letters: "ELPRSV",
-    fullLetterWords: ["oversleep", "oversleeps"],
+    letterCenter: "",
+    letterOne: "",
+    letterTwo: "",
+    letterThree: "",
+    letterFour: "",
+    letterFive: "",
+    letterSix: "",
+    letters: "",
+    fullLetterWords: [],
     hasFullterWord: false,
-    wordsList: [
-      "ellops",
-      "ellopses",
-      "elope",
-      "eloper",
-      "elopers",
-      "elopes",
-      "elops",
-      "elopses",
-      "epopee",
-      "epopees",
-      "epos",
-      "eposes",
-      "Eros",
-      "erose",
-      "error",
-      "errorless",
-      "errors",
-      "espresso",
-      "espressos",
-      "evolve",
-      "evolves",
-      "EVOO",
-      "EVOOs",
-      "lepero",
-      "leperos",
-      "leprose",
-      "lessor",
-      "lessors",
-      "levo",
-      "loess",
-      "loesses",
-      "loll",
-      "loller",
-      "lollers",
-      "lollop",
-      "lollops",
-      "lolls",
-      "loop",
-      "looper",
-      "loopers",
-      "loops",
-      "loos",
-      "loose",
-      "looser",
-      "looses",
-      "lope",
-      "loper",
-      "lopers",
-      "lopes",
-      "lopper",
-      "loppers",
-      "lops",
-      "lore",
-      "lorel",
-      "loreless",
-      "lorels",
-      "lores",
-      "loro",
-      "loros",
-      "lose",
-      "losel",
-      "losels",
-      "loser",
-      "losers",
-      "loses",
-      "loss",
-      "losser",
-      "lossers",
-      "losses",
-      "lossless",
-      "love",
-      "loveless",
-      "lover",
-      "loverless",
-      "lovers",
-      "loves",
-      "oleo",
-      "oleos",
-      "oleose",
-      "oles",
-      "oloroso",
-      "olorosos",
-      "olpe",
-      "olpes",
-      "oops",
-      "oospore",
-      "oospores",
-      "opepe",
-      "opepes",
-      "operose",
-      "opes",
-      "oppo",
-      "oppos",
-      "oppose",
-      "opposeless",
-      "opposer",
-      "opposers",
-      "opposes",
-      "oppress",
-      "oppresses",
-      "oppressor",
-      "oppressors",
-      "oreless",
-      "ores",
-      "orle",
-      "orles",
-      "orlo",
-      "orlos",
-      "orps",
-      "orselle",
-      "orselles",
-      "osse",
-      "osses",
-      "over",
-      "overlove",
-      "overloves",
-      "overpeer",
-      "overpeers",
-      "overpole",
-      "overpoles",
-      "overpress",
-      "overpresses",
-      "overprove",
-      "overproves",
-      "overs",
-      "oversee",
-      "overseer",
-      "overseers",
-      "oversees",
-      "oversell",
-      "oversells",
-      "overserve",
-      "overserves",
-      "oversleep",
-      "oversleeps",
-      "oversleeve",
-      "oversleeves",
-      "overslope",
-      "overslopes",
-      "ovolo",
-      "ovolos",
-      "people",
-      "peopleless",
-      "peopler",
-      "peoplers",
-      "peoples",
-      "peplos",
-      "peploses",
-      "pepo",
-      "pepos",
-      "peroses",
-      "peso",
-      "pesos",
-      "plessor",
-      "plessors",
-      "ploo",
-      "plop",
-      "plops",
-      "plover",
-      "plovers",
-      "poes",
-      "pole",
-      "poleless",
-      "poler",
-      "polers",
-      "poles",
-      "poll",
-      "pollee",
-      "pollees",
-      "poller",
-      "pollers",
-      "polls",
-      "polo",
-      "polos",
-      "pols",
-      "pooer",
-      "pool",
-      "pools",
-      "poop",
-      "poops",
-      "poor",
-      "poore",
-      "poorer",
-      "poos",
-      "poove",
-      "pooves",
-      "pope",
-      "popes",
-      "popess",
-      "popesses",
-      "popover",
-      "popovers",
-      "popper",
-      "poppers",
-      "popple",
-      "popples",
-      "pops",
-      "pore",
-      "porer",
-      "porers",
-      "pores",
-      "poroporo",
-      "poroporos",
-      "poros",
-      "porose",
-      "poroses",
-      "pose",
-      "poser",
-      "posers",
-      "poses",
-      "posol",
-      "posole",
-      "posoles",
-      "posols",
-      "posse",
-      "posses",
-      "possess",
-      "possesses",
-      "possessor",
-      "possessoress",
-      "possessoresses",
-      "possessors",
-      "preop",
-      "prepose",
-      "preposes",
-      "prepossess",
-      "prepossesses",
-      "preresolve",
-      "preresolves",
-      "pressor",
-      "prole",
-      "prolepses",
-      "proles",
-      "prop",
-      "propel",
-      "propeller",
-      "propellers",
-      "propellor",
-      "propellors",
-      "propels",
-      "proper",
-      "properer",
-      "propers",
-      "propless",
-      "propose",
-      "proposer",
-      "proposers",
-      "proposes",
-      "propper",
-      "proppers",
-      "props",
-      "prore",
-      "prores",
-      "pros",
-      "prose",
-      "proser",
-      "prosers",
-      "proses",
-      "proso",
-      "prosos",
-      "prosper",
-      "prospers",
-      "pross",
-      "prosses",
-      "prove",
-      "prover",
-      "provers",
-      "proves",
-      "Provo",
-      "psoroses",
-      "relessor",
-      "relessors",
-      "repeople",
-      "repeoples",
-      "repo",
-      "repoll",
-      "repolls",
-      "repos",
-      "repose",
-      "reposes",
-      "repossess",
-      "repossesses",
-      "repossessor",
-      "repossessors",
-      "repressor",
-      "repressors",
-      "repro",
-      "repros",
-      "reprove",
-      "reprover",
-      "reprovers",
-      "reproves",
-      "reroll",
-      "reroller",
-      "rerollers",
-      "rerolls",
-      "resol",
-      "resole",
-      "resoles",
-      "resols",
-      "resolve",
-      "resolver",
-      "resolvers",
-      "resolves",
-      "respool",
-      "respooler",
-      "respoolers",
-      "respools",
-      "reverso",
-      "reversos",
-      "revolve",
-      "revolver",
-      "revolvers",
-      "revolves",
-      "roer",
-      "roers",
-      "roes",
-      "role",
-      "roleo",
-      "roleos",
-      "roles",
-      "roll",
-      "roller",
-      "rollers",
-      "rollover",
-      "rollovers",
-      "rolls",
-      "roop",
-      "roos",
-      "roose",
-      "rooses",
-      "roove",
-      "rooves",
-      "rope",
-      "roper",
-      "ropers",
-      "ropes",
-      "rose",
-      "rosel",
-      "roseless",
-      "roselle",
-      "rosels",
-      "roses",
-      "rosser",
-      "rossers",
-      "rove",
-      "rover",
-      "rovers",
-      "roves",
-      "sepose",
-      "seposes",
-      "servo",
-      "servos",
-      "sessor",
-      "sessors",
-      "sleepover",
-      "sleepovers",
-      "sloe",
-      "sloes",
-      "sloop",
-      "sloops",
-      "slop",
-      "slope",
-      "sloper",
-      "slopers",
-      "slopes",
-      "slops",
-      "slopseller",
-      "slopsellers",
-      "slorp",
-      "slove",
-      "soes",
-      "soever",
-      "sole",
-      "soleless",
-      "soler",
-      "solers",
-      "soles",
-      "soller",
-      "solo",
-      "solos",
-      "sols",
-      "solve",
-      "solver",
-      "solvers",
-      "solves",
-      "sool",
-      "sools",
-      "soop",
-      "soor",
-      "soors",
-      "sope",
-      "sopes",
-      "sopor",
-      "soporose",
-      "sopper",
-      "soppers",
-      "sops",
-      "sore",
-      "sorel",
-      "sorels",
-      "sorer",
-      "sores",
-      "sorose",
-      "soroses",
-      "sorrel",
-      "sorrels",
-      "sovs",
-      "speos",
-      "speoses",
-      "splore",
-      "splores",
-      "spool",
-      "spooler",
-      "spoolers",
-      "spools",
-      "spoor",
-      "spoorer",
-      "spoorers",
-      "spoors",
-      "spore",
-      "spores",
-      "velo",
-      "velos",
-      "verso",
-      "versos",
-      "voes",
-      "vole",
-      "voles",
-      "volve",
-      "volvell",
-      "volvelle",
-      "volvelles",
-      "volvells",
-      "volves"
-    ],
+    wordsList: [],
     myWords: [],
     existsWordClass: "",
     existsWordIndex: -1,
@@ -468,13 +34,17 @@ Page({
     canCheck: false,
     sound: true,
     showWinAlert: false,
-    showRankType: false
+    showRankType: false,
+    rankResult: []
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+
+    this.initTodayBlossom() // 初始化题目信息
+
     this.setData({
       clickAudioContext: wx.createInnerAudioContext(),
       checkAudioContext: wx.createInnerAudioContext(),
@@ -487,9 +57,6 @@ Page({
     this.data.checkAudioContext.src = '/audios/check.mp3';
     this.data.winningAudioContext.src = '/audios/winning.mp3';
     this.data.errorAudioContext.src = '/audios/error.mp3';
-
-    // 在这里初始化节流变量
-    this.isThrottled = false;
   },
 
   /**
@@ -526,7 +93,7 @@ Page({
    * 页面相关事件处理函数--监听用户下拉动作
    */
   onPullDownRefresh() {
-
+    this.initTodayBlossom()
   },
 
   /**
@@ -542,9 +109,9 @@ Page({
   onShareAppMessage() {
     // 获取当前页面的参数（例如页面路径+query参数）
     const currentPage = getCurrentPages();
-    console.log(currentPage)
     const pagePath = currentPage[currentPage.length - 1].route; // 当前页面的路径
-    const params = `param=ok`; // 自定义参数
+    const uid = wx.getStorageSync('uid')
+    const params = `from=`+uid; // 自定义参数
 
     return {
       title: '我发现了一个有趣的内容！',
@@ -652,11 +219,15 @@ Page({
       canCheck: false,
     })
     this.alertExistsWord() // 成功转圈
+
+    // 计算保存当前积分
     this.calculatePoints(inputWord, bonusLetter)
 
-    if (this.data.myWords.length == 1) {
-      this.showWinAlert()
+    if (this.data.myWords.length == 12) {
+      this.data.bonusIndex = null
     }
+    // 保存到本地
+    this.saveTodayResult(inputWord, this.data.bonusIndex, this.data.points)
   },
 
   alertNoCenterLetter: function () {
@@ -813,7 +384,24 @@ Page({
     });
   },
 
-  showWinAlert: function () {
+  showWinAlert: function (myRank, rankResult) {
+    // 如果我的排名在前三那么不需要再显示多一个排名
+    if (myRank > 3) {
+      // 如果不是前三把我的信息加入
+      const myUserInfo = wx.getStorageSync('userInfo')
+      rankResult.push({
+        user_nickname: myUserInfo.nickname,
+        user_avatar: myUserInfo.avatar,
+        rank_num: myRank
+      })
+    }
+    rankResult.forEach(item => {
+      item.rank_str = app.formatRank(item.rank_num);
+    });
+    this.setData({
+      rankResult: rankResult
+    })
+
     setTimeout(() => {
       this.setData({
         bonusIndex: null,
@@ -845,4 +433,166 @@ Page({
       url: '/pages/history/index',
     })
   },
+
+  toUser: function() {
+    wx.navigateTo({
+      url: '/pages/user/index',
+    })
+  },
+
+
+  initTodayBlossom: function() {
+
+    let localTodayResult = wx.getStorageSync('todayResult')
+    if (localTodayResult) {
+      this.setTodayResult(localTodayResult)
+    }
+
+    let localTodayBlossom = wx.getStorageSync('todayBlossom')
+
+    if (localTodayBlossom) {
+      if (localTodayBlossom.published_date == app.todayDate()) {
+        wx.stopPullDownRefresh();
+        this.setTodayBlossom(localTodayBlossom)
+        return
+      }
+    }
+
+    wx.showLoading({
+      title: 'Loading...',
+      mask: true
+    })
+    let that = this
+    wx.cloud.callFunction({
+      name: 'initTodayBlossom',
+      data: {
+        published_date: app.todayDate()
+      },
+      success: res => {
+        let result = res.result
+        if (result.todayBlossom) {
+          wx.setStorage({
+            key: 'todayBlossom',
+            data: result.todayBlossom
+          })
+          wx.setStorage({
+            key: 'todayResult',
+            data: result.todayResult
+          })
+          that.setTodayBlossom(result.todayBlossom)
+          that.setTodayResult(result.todayResult)
+        } else {
+          // TODO 提示
+          console.log('初始化题目失败')
+        }
+      },
+      fail: err => {
+        console.log(err)
+      },
+      complete: () => {
+        console.log('sssssstop')
+        wx.stopPullDownRefresh();
+        // 无论请求成功与否，都会执行
+        wx.hideLoading();  // 隐藏 loading
+      }
+    })
+  },
+
+  setTodayBlossom: function(todayBlossom) {
+      this.setData({
+        letterCenter: todayBlossom.center,
+        letters: todayBlossom.letters,
+        letterOne: todayBlossom.letters[0],
+        letterTwo: todayBlossom.letters[1],
+        letterThree: todayBlossom.letters[2],
+        letterFour: todayBlossom.letters[3],
+        letterFive: todayBlossom.letters[4],
+        letterSix: todayBlossom.letters[5],
+        fullLetterWords: [todayBlossom.pangram],
+        wordsList: todayBlossom.words
+      })
+  },
+
+  setTodayResult: function(todayResult) {
+    // 新的一天
+    if (todayResult == null) {
+      this.setData({
+        myWords: [],
+        points: 0,
+        bonusIndex: 0
+      })
+      return;
+    } 
+    this.setData({
+      myWords: todayResult.words,
+      points: todayResult.rank_score,
+      bonusIndex: todayResult.bonusIndex
+    })
+    if (todayResult.words.length >= 12) {
+      this.setData({
+        bonusIndex: null,
+      })
+    }
+  },
+
+  saveTodayResult: function(word, bonusIndex, todayScore) {
+    let todayResult = wx.getStorageSync('todayResult')
+    
+    if (!todayResult) {
+      todayResult = {}
+    }
+
+    let todayWords = todayResult.words
+    if (!todayWords) {
+      todayWords = []
+    }
+    todayWords.push(word)
+    todayResult.words = todayWords
+    todayResult.rank_score = todayScore
+    todayResult.bonusIndex = bonusIndex
+    wx.setStorageSync('todayResult', todayResult)
+    
+    // 如果完成了，推到云端，并返回排行信息
+    if (todayWords.length < 12) {
+      return;
+    }
+    wx.showLoading()
+    let that = this
+    let todayBlossom = wx.getStorageSync('todayBlossom')
+    let userInfo = wx.getStorageSync('userInfo')
+    wx.cloud.callFunction({
+      name: 'updateUserBlossom',
+      data: {
+        data: {
+          _id: todayResult._id,
+          words: todayWords,
+          rank_score: todayScore,
+          blossom_id: todayBlossom._id,
+          user_id: userInfo._id,
+          updated_at: app.getCurrentFormattedTime(),
+          published_date: todayBlossom.published_date
+        }
+      },
+      success: res => {
+        let todayResultId = res.result.saveResultId
+        // 更新记录ID到本地缓存
+        let todayResult = wx.getStorageSync('todayResult')
+        todayResult._id = todayResultId
+        wx.setStorage({
+          key: 'todayResult',
+          data: todayResult
+        })
+
+        // 展示排名信息，打开win弹窗
+        this.showWinAlert(res.result.myRank, res.result.rankResult)
+      },
+      fail: err => {
+        console.error(err)
+      },
+      complete: () => {
+        // 无论请求成功与否，都会执行
+        wx.hideLoading();  // 隐藏 loading
+      }
+    })
+  }
 })

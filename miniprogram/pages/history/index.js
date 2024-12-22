@@ -1,4 +1,5 @@
 // pages/history/index.js
+const app = getApp()
 Page({
 
   /**
@@ -12,7 +13,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getBlossom()
   },
 
   /**
@@ -70,4 +71,32 @@ Page({
       showRankType: this.data.showRankType
     })
   },
+
+  getBlossom: function() {
+    wx.showLoading({
+      title: 'Loading...',
+      mask: true
+    })
+    let that = this
+    wx.cloud.callFunction({
+      name: 'getBlossom',
+      data: {
+        todayDate: app.todayDate()
+      },
+      success: res => {
+        console.log(res)
+      },
+      fail: err => {
+        console.error(err)
+      },
+      complete: () => {
+        // 无论请求成功与否，都会执行
+        wx.hideLoading();  // 隐藏 loading
+      }
+    })
+  },
+
+  setBlossom: function() {
+
+  }
 })

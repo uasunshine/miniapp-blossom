@@ -1,0 +1,116 @@
+/* pages/user/index.wxss */
+.user-page {
+  margin: 0rpx 30rpx;
+  border-radius: 10rpx;
+}
+.user-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #fff;
+  max-height: 500rpx;
+  align-items: center;
+  padding: 50rpx 0rpx;
+  /* border-radius: 10rpx; */
+  border-radius: 100rpx 100rpx 10rpx 10rpx;
+}
+
+.user-info button {
+  padding: 0rpx;
+}
+
+.avatar-wrapper {
+  background: transparent;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 100%;
+  margin-top: 30rpx;
+  box-shadow: 0 5rpx 5rpx rgba(0, 0, 0, 0.2);
+}
+
+.show-nickname {
+  display: flex;
+  align-items: center;
+}
+
+.edit-nickname { 
+  display: flex;
+  align-items: center;
+}
+
+.edit-nickname input {
+  text-align: center;
+  display: inline-block;
+}
+
+.edit-nickname image,
+.show-nickname image {
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 10rpx;
+}
+
+.user-name {
+  display: flex;
+  justify-content: center;
+  margin: 50rpx 0rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.rankings {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+.rankings view {
+  display: flex;
+  align-items: center;
+  margin-right: 30rpx;
+  font-size: 32rpx;
+}
+
+.rankings image {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 10rpx;
+}
+
+.invited-friends {
+  background-color: #fff;
+  border-radius: 10rpx;
+  margin-top: 30rpx;
+  padding: 30rpx 20rpx;
+}
+
+.friend-info {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f6f6f6;
+  margin-bottom: 20rpx;
+  border-radius: 8rpx;
+}
+
+.name-rank {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+}
+
+.friend-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+
+.invited-title {
+  font-weight: bold;
+  font-size: 36rpx;
+  margin-bottom: 20rpx;
+}

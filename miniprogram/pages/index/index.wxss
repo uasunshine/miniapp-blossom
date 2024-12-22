@@ -26,7 +26,7 @@
   align-items: center;
 }
 
-.user-head {
+.user-pk {
   position: absolute;
   width: 50rpx;
   height: 50rpx;
@@ -38,7 +38,7 @@
   align-items: center;
 }
 
-.sound {
+.user-avatar {
   position: absolute;
   width: 50rpx;
   height: 50rpx;
@@ -50,13 +50,25 @@
   align-items: center;
 }
 
-.user-head image {
-  height: 80%;
+.sound {
+  position: absolute;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 100%;
+  background-color: rgb(49, 119, 206);
+  display: flex;
+  left: 350rpx;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-pk image {
+  height: 60%;
   position: absolute;
   max-width: 50rpx;
 }
 
-.user-head button {
+.user-pk button {
   background: transparent;
   width: 50rpx;
   height: 50rpx;
@@ -65,7 +77,8 @@
 
 .history image,
 .help image,
-.sound image
+.sound image,
+.user-avatar image
  {
   height: 80%;
 }
@@ -805,8 +818,14 @@
 }
 
 .rank-list {
-  margin: 50rpx 18rpx 30rpx 18rpx;
+  margin: 50rpx 0rpx 20rpx 0rpx;
   background-color: #f6f6f6;
+  min-height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0rpx 34rpx;
 }
 
 .rank-item {
@@ -821,6 +840,7 @@
   position: relative;
   background-color: #fff;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
 }
 
 .rank-item image {

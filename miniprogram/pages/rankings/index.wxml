@@ -4,6 +4,10 @@
 <!-- 当前排名前100名 -->
 <view class="ranking-list">
   <view class="ranking-list-container">
+    <view class="ranking-type">
+      <view class="show ranking-type-all">All Players</view>
+      <view class="ranking-type-friends">Invited Friends</view>
+    </view>
     <view class="ranking-list-item">
       <view class="ranking-user">
         <text class="ranking-no">1st</text>

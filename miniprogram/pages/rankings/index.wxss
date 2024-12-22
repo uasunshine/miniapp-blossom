@@ -115,3 +115,27 @@
   text-overflow: ellipsis;
   max-width: 300rpx;
 }
+
+.ranking-type {
+  display: flex;
+  font-size: 36rpx;
+  padding: 20rpx 0rpx;
+  margin-top: 6rpx;
+  font-weight: bold;
+}
+.ranking-type-all {
+  margin-left: 20rpx;
+  padding: 2rpx 20rpx;
+  border-radius: 8rpx;
+  background-color: #f6f6f6;
+}
+.ranking-type-friends {
+  margin-left: 20rpx;
+  padding: 2rpx 20rpx;
+  border-radius: 8rpx;
+  background-color: #f6f6f6;
+}
+.ranking-type .show {
+  background-color: rgb(121, 202, 153);
+  color: #fff;
+}
