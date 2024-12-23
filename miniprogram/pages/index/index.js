@@ -490,7 +490,6 @@ Page({
         console.log(err)
       },
       complete: () => {
-        console.log('sssssstop')
         wx.stopPullDownRefresh();
         // 无论请求成功与否，都会执行
         wx.hideLoading();  // 隐藏 loading
@@ -556,7 +555,10 @@ Page({
     if (todayWords.length < 12) {
       return;
     }
-    wx.showLoading()
+    wx.showLoading({
+      mask: true,
+      title: 'Loading...',
+    })
     let that = this
     let todayBlossom = wx.getStorageSync('todayBlossom')
     let userInfo = wx.getStorageSync('userInfo')

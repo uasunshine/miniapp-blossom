@@ -1,0 +1,7 @@
+/* pages/userName/index.wxss */
+.edit-nickname input {
+  padding: 30rpx;
+  background-color: #fff;
+  font-size: 36rpx;
+  margin-bottom: 50rpx;
+}

@@ -1,0 +1,9 @@
+<view class="edit-nickname">
+  <!-- 使用 form 提交时，绑定提交事件 -->
+  <form bindsubmit="saveNickname">
+    <!-- 输入框绑定 nickname 数据，并且 value 属性同步值 -->
+    <input type="nickname" name="nickname" value="{{nickname}}" placeholder="输入昵称" />
+    <!-- 提交按钮 -->
+    <button type="primary" formType="submit">Save</button>
+  </form>
+</view>

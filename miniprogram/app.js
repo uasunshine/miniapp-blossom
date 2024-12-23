@@ -18,7 +18,7 @@ App({
     }
 
     this.globalData = {};
-    this.iniUserInfo()
+    this.initUserInfo()
   },
 
   formatRank: function (rank) {
@@ -50,7 +50,7 @@ App({
   },
 
   // 获取初始化用户信息
-  iniUserInfo() {
+  initUserInfo() {
     let userInfo = wx.getStorageSync('userInfo')
     let that = this
     if (!userInfo) {
@@ -86,7 +86,7 @@ App({
     if (userInfoDate == this.todayDate()) {
       return wx.getStorageSync('userInfo')
     } else {
-      return this.iniUserInfo()
+      return this.initUserInfo()
     }
   },
 

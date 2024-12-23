@@ -1,20 +1,18 @@
 // pages/user/index.js
+const app = getApp()
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    editNickname: false,
-    // avatarUrl: 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
-    avatarUrl: 'https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132'
+    userInfo: {}
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
   },
 
   /**
@@ -28,7 +26,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.showUserInfo()
   },
 
   /**
@@ -66,25 +64,112 @@ Page({
 
   },
 
-  onChooseAvatar: function(e) {
-    const { avatarUrl } = e.detail 
-    this.setData({
-      avatarUrl,
-    })
-  },
+  onChooseAvatar: function (e) {
+    const { avatarUrl } = e.detail; // 用户选择的头像文件路径
+    wx.showLoading({
+      title: 'Uploading...',
+      mask: true
+    });
+  
+    // 上传头像文件到云存储
+    const cloudPath = `user_avatars/${Date.now()}_${Math.floor(Math.random() * 1000)}.png`; // 自定义存储路径
+  
+    wx.cloud.uploadFile({
+      cloudPath, // 云存储路径
+      filePath: avatarUrl, // 本地文件路径
+      success: uploadRes => {
+        console.log('上传成功：', uploadRes.fileID); // 返回的文件 ID
+        const newAvatar = uploadRes.fileID;
+  
+        // 获取用户信息
+        let userInfo = wx.getStorageSync('userInfo');
+  
+        // 调用云函数更新用户信息
+        wx.cloud.callFunction({
+          name: 'updateUser',
+          data: {
+            data: {
+              _id: userInfo._id, // 用户ID
+              avatar: newAvatar, // 更新后的头像文件ID
+            }
+          },
+          success: res => {
+            console.log('更新成功：', res);
+            // 更新本地缓存
+            userInfo.avatar = newAvatar;
+            wx.setStorage({
+              key: 'userInfo',
+              data: userInfo
+            });
+            // 更新页面数据
+            this.setData({
+              avatarUrl: newAvatar,
+            });
+          },
+          fail: err => {
+            wx.showToast({
+              title: '更新失败，请重试',
+              icon: 'none',
+              duration: 1500
+            });
+          },
+          complete: () => {
+            wx.hideLoading(); // 隐藏 loading
+          }
+        });
+      },
+      fail: uploadErr => {
+        console.error('上传失败：', uploadErr);
+        wx.showToast({
+          title: '上传失败，请重试',
+          icon: 'none',
+          duration: 1500
+        });
+        wx.hideLoading(); // 隐藏 loading
+      }
+    });
+  },  
 
   editNickname: function() {
-    this.setData({
-      editNickname: !this.data.editNickname
+    wx.navigateTo({
+      url: '/pages/userName/index',
     })
   },
 
-  saveNickname: function(e) {
-    console.log(e)
-    if (e.detail.value == "") {
-      this.setData({
-        editNickname: false
-      })
+  showUserInfo: function () {
+    let userInfo = wx.getStorageSync('userInfo')
+    let userInfoDate = wx.getStorageSync('userInfoDate')
+
+    if (userInfoDate < app.todayDate()) {
+      // 重新获取用户信息
+      wx.setStorageSync('userInfo', null)
+      return this.refreshUserInfo()
     }
+    this.setData({
+      userInfo: userInfo
+    })
+  },
+
+  refreshUserInfo: function () {
+    wx.showLoading({
+      mask: true
+    })
+    wx.cloud.callFunction({
+      name: 'initUserInfo'
+    }).then(res => {
+      let userInfo = res.result
+      wx.setStorageSync('userInfo', userInfo)
+      wx.setStorageSync('userInfoDate', app.todayDate()) // 用户最新资料的时间
+      this.setData({
+        userInfo: userInfo
+      })
+      wx.hideLoading()
+    }).catch(err => {
+      wx.showToast({
+        title: '出现错误，请重试',
+        icon: 'none',
+        duration: 1500
+      });
+    });
   }
 })

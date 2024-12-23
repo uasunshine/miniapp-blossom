@@ -7,27 +7,19 @@ const _ = db.command;
 
 // 保存用户信息
 exports.main = async (event, context) => {
-  console.log(event.data)
+  console.log(event)
 
   try {
-    // 1. 存储数据
-    let saveResult;
-    // 1. 检查是否有 _id，如果没有就插入新数据
-    if (event._id) {
-      // 通过 _id 更新已有文档
+    let docId = event.data._id
+    delete event.data._id
+    if (docId) {
       saveResult = await db.collection("user")
-        .doc(event._id)  // 通过传入的 _id 进行文档更新
-        .set({
-          data: event.data
-        });
-    } else {
-      // 没有 _id，插入新数据
-      saveResult = await db.collection("user")
-        .add({
+        .doc(docId)
+        .update({
           data: event.data
         });
     }
-    console.log('保存数据结果:', saveResult);
+    return saveResult
   } catch (error) {
     console.error('发生错误:', error);
     return {

@@ -1,29 +1,25 @@
 <view class="user-page">
   <view class="user-info">
     <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-      <image class="user-avatar" src="{{avatarUrl}}" mode="scaleToFill"/>
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="scaleToFill"/>
     </button> 
     <view class="user-name">
-      <view class="show-nickname" bind:tap="editNickname" hidden="{{editNickname}}">
-        <text>你是阳光☀️</text>
-        <!-- <image bind:tap="editNickname" src="/images/icons/edit.svg" mode="scaleToFill"/> -->
-      </view>
-      <view class="edit-nickname" hidden="{{!editNickname}}">
-        <input type="nickname" placeholder="输入昵称" focus="{{editNickname}}" bindconfirm="saveNickname" bindblur="saveNickname"/>
+      <view class="show-nickname" bind:tap="editNickname">
+        <text>{{userInfo.nickname}}</text>
       </view>
     </view>
     <view class="rankings">
       <view>
         <image src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
-        <text>3</text>
+        <text>{{userInfo.golden_count}}</text>
       </view>
       <view>
         <image src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
-        <text>3</text>
+        <text>{{userInfo.silver_count}}</text>
       </view>
       <view>
         <image src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
-        <text>3</text>
+        <text>{{userInfo.bronze_count}}</text>
       </view>
     </view>
   </view>

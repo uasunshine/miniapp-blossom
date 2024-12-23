@@ -4,7 +4,8 @@
     "pages/help/index",
     "pages/rankings/index",
     "pages/history/index",
-    "pages/user/index"
+    "pages/user/index",
+    "pages/userName/index"
   ],
   "window": {
     "backgroundColor": "#F6F6F6",

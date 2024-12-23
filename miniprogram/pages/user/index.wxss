@@ -36,23 +36,6 @@
   align-items: center;
 }
 
-.edit-nickname { 
-  display: flex;
-  align-items: center;
-}
-
-.edit-nickname input {
-  text-align: center;
-  display: inline-block;
-}
-
-.edit-nickname image,
-.show-nickname image {
-  width: 40rpx;
-  height: 40rpx;
-  margin-left: 10rpx;
-}
-
 .user-name {
   display: flex;
   justify-content: center;
