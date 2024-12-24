@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "Past Games"
+  "navigationBarTitleText": "Past Games",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
 }

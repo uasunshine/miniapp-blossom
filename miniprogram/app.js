@@ -51,43 +51,36 @@ App({
 
   // 获取初始化用户信息
   initUserInfo() {
-    let userInfo = wx.getStorageSync('userInfo')
-    let that = this
-    if (!userInfo) {
+    return new Promise((resolve, reject) => {
       wx.cloud.callFunction({
-        name: 'initUserInfo'
-      }).then(res => {
-        let userInfo = res.result
-        wx.setStorageSync('userInfo', userInfo)
-        wx.setStorageSync('userInfoDate', that.todayDate()) // 用户最新资料的时间
-        return userInfo;
-      }).catch(err => {
-        console.log(err)
-        wx.showToast({
-          title: '出现错误，即将重新加载',
-          icon: 'none',
-          duration: 1500
-        });
-  
-        // 延迟重新启动
-        setTimeout(() => {
-          wx.reLaunch({
-            url: '/pages/index/index', // 替换为你的首页路径
-          });
-        }, 1500); // 给用户足够时间看到提示
+        name: 'initUserInfo',
+        success: res => {
+          let userInfo = res.result;
+          wx.setStorageSync('userInfo', userInfo);
+          wx.setStorageSync('userInfoDate', this.todayDate()); // 保存用户信息的日期
+          resolve(userInfo); // 初始化完成后返回 userInfo
+        },
+        fail: err => {
+          wx.setStorageSync('userInfo', null);
+          reject(err);
+        }
       });
-    }
-    return userInfo
-  },
+    });
+  },  
 
 
   getUserInfo() {
     let userInfoDate = wx.getStorageSync('userInfoDate')
     if (userInfoDate == this.todayDate()) {
-      return wx.getStorageSync('userInfo')
+      return Promise.resolve(wx.getStorageSync('userInfo'));
     } else {
+      wx.setStorageSync('userInfo', null)
       return this.initUserInfo()
     }
+  },
+
+  getLocalUserInfo() {
+    return wx.getStorageSync('userInfo')
   },
 
 
@@ -113,5 +106,14 @@ App({
     const minutes = String(now.getMinutes()).padStart(2, '0'); // 分钟，补零
     const seconds = String(now.getSeconds()).padStart(2, '0'); // 秒，补零
     return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
-  }
+  },
+
+
+  formatDate: function(dateString) {
+    const date = new Date(dateString);  // 将日期字符串转换为 Date 对象
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];  // 月份数组
+    const month = months[date.getMonth()];  // 获取月份
+    const day = date.getDate();  // 获取日期
+    return `${month} ${day}`;  // 返回格式化后的字符串
+  },
 });

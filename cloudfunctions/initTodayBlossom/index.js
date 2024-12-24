@@ -23,7 +23,8 @@ exports.main = async (event, context) => {
 
     // 获取今天的答题结果
     const todayResult = await db.collection('user_blossom').where({
-      published_date: event.published_date
+      published_date: event.published_date,
+      user_id: event.user_id
     }).get()
 
     console.log('Today Result:', todayResult)

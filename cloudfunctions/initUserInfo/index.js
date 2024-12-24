@@ -29,7 +29,7 @@ exports.main = async (event, context) => {
       'cloud://dev-3gd1fx5k95259d38.6465-dev-3gd1fx5k95259d38-1333154982/default_avatar/04.jpg'
     ];
     const randomAvatar = defaultAvatar[Math.floor(Math.random() * defaultAvatar.length)];
-    const randomNickname = `user${Date.now().toString().slice(-4)}${Math.floor(Math.random() * 100)}`;
+    const randomNickname = `player${Date.now().toString().slice(-4)}${Math.floor(Math.random() * 100)}`;
 
     // 创建新的用户信息
     await db.collection("user")

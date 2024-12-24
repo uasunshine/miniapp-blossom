@@ -20,12 +20,11 @@
 
 .crown {
   position: absolute;
-  top: -30rpx;
-  left: 26rpx;
+  top: -40rpx;
+  left: 6rpx;
   z-index: 10;
-  width: 50rpx;
-  transform: rotate(-45deg);
-  height: 50rpx;
+  width: 48rpx;
+  height: 48rpx;
 }
 
 .ranking-list-container {
@@ -86,7 +85,7 @@
 .ranking-score {
   margin-left: 20rpx;
   font-size: 28rpx;
-  background-color: #562f35;
+  background-color: #8B4513;
   border-radius: 6rpx;
   color: #fff;
   padding: 0rpx 8rpx;
@@ -138,4 +137,26 @@
 .ranking-type .show {
   background-color: rgb(121, 202, 153);
   color: #fff;
+}
+
+.no-ranking {
+  display: flex;
+  min-height: 600rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-ranking text {
+  background-color: #f6f6f6;
+  padding: 10rpx 20rpx;
+  border-radius: 6rpx;
+  color: #b9b4b4;
+}
+
+.no-more-data {
+  display: flex;
+  min-height: 120rpx;
+  align-items: center;
+  justify-content: center;
+  color: #b9b4b4;
 }

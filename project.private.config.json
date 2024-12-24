@@ -7,6 +7,13 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/index/index",
+          "pathName": "pages/index/index",
+          "query": "fromUserId=b834edac67698efc00364a9b43e2f0ed",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "首页-快速开始",
           "pathName": "pages/index/index",
           "query": ""

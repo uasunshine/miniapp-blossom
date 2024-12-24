@@ -82,7 +82,7 @@ Page({
         const newAvatar = uploadRes.fileID;
   
         // 获取用户信息
-        let userInfo = wx.getStorageSync('userInfo');
+        let userInfo = app.getLocalUserInfo()
   
         // 调用云函数更新用户信息
         wx.cloud.callFunction({
@@ -137,14 +137,7 @@ Page({
   },
 
   showUserInfo: function () {
-    let userInfo = wx.getStorageSync('userInfo')
-    let userInfoDate = wx.getStorageSync('userInfoDate')
-
-    if (userInfoDate < app.todayDate()) {
-      // 重新获取用户信息
-      wx.setStorageSync('userInfo', null)
-      return this.refreshUserInfo()
-    }
+    let userInfo = app.getLocalUserInfo()
     this.setData({
       userInfo: userInfo
     })
@@ -152,6 +145,7 @@ Page({
 
   refreshUserInfo: function () {
     wx.showLoading({
+      title: 'Loading...',
       mask: true
     })
     wx.cloud.callFunction({

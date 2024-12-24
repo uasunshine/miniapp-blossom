@@ -1,4 +1,5 @@
 // pages/userName/index.js
+const app = getApp()
 Page({
 
   /**
@@ -12,7 +13,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    let userInfo = wx.getStorageSync('userInfo')
+    let userInfo = app.getLocalUserInfo()
     this.setData({
       nickname: userInfo.nickname
     })
@@ -73,8 +74,9 @@ Page({
       return
     } 
 
-    let userInfo = wx.getStorageSync('userInfo')
+    let userInfo = app.getLocalUserInfo()
     wx.showLoading({
+      title: 'Loading...',
       mask: true
     })
     wx.cloud.callFunction({

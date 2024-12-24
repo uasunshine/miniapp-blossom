@@ -1,0 +1,457 @@
+<view class="blossom">
+
+<view class="user-pk"><image src="/images/icons/pk.svg" mode="scaleToFill"/><button open-type="share"></button></view>
+<view class="sound" bind:tap="switchSound"><image src="{{sound ? '/images/icons/sound.svg' : '/images/icons/no_sound.svg'}}" mode="scaleToFill"/></view>
+
+<!-- 上半部分 -->
+<view class="kaikaikiki-flower-container">
+  <view class="word {{noWordClass}}">{{word}}</view>
+  <view class="points"><text>{{points}}</text>SCORE</view>
+  <view class="floating-number {{addPoints ? 'floating-number-animate' : ''}}">+{{addPoints}}</view>
+  <view class="kaikaikiki-flower {{notRightClass}} {{hasFullterWord ? 'spin' : ''}} {{bonusIndex == null ? 'win-spin' : ''}}">
+      <view class="petal-wrap">
+          <view class="petal" hover-class="hovered" data-letter="{{letterOne}}" bind:tap="setLetter">
+            <view class="petal-letter-one letter {{bonusIndex == 0 ? 'bonus' : ''}}">{{letterOne}}</view>
+          </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hover-class="hovered" data-letter="{{letterTwo}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter {{bonusIndex == 1 ? 'bonus' : ''}}">{{letterTwo}}</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hover-class="hovered" data-letter="{{letterThree}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter {{bonusIndex == 2 ? 'bonus' : ''}}">{{letterThree}}</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hover-class="hovered" data-letter="{{letterFour}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter {{bonusIndex == 3 ? 'bonus' : ''}}">{{letterFour}}</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hover-class="hovered" data-letter="{{letterFive}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter {{bonusIndex == 4 ? 'bonus' : ''}}">{{letterFive}}</view>
+        </view>
+      </view>
+      <view class="petal-wrap">
+        <view class="petal" hover-class="hovered" data-letter="{{letterSix}}" bind:tap="setLetter">
+          <view class="petal-letter-one letter {{bonusIndex == 5 ? 'bonus' : ''}}">{{letterSix}}</view>
+        </view>
+      </view>
+      <view class="flower-heart" hover-class="hovered" data-letter="{{letterCenter}}" bind:tap="setLetter">
+        <view class="petal-letter-center letter {{noCenterLetterClass}}">{{letterCenter}}</view>
+      </view>
+      <view class="win-shadow" hidden="{{bonusIndex!=null}}"></view>
+  </view>
+</view>
+
+<!-- 花架 -->
+<view class="stand-container">
+  <view class="stand">
+    <view class="confirm" hidden="{{bonusIndex == null}}">
+      <view class="check {{canCheck ? '' : 'can-not-check'}}" bind:tap="check" disabled="{{canCheck}}" hover-class="hoverd">Check</view>
+      <view class="delete" bind:tap="deleteLetter">Delete</view>
+    </view>
+    <view class="confirm-after-win" hidden="{{bonusIndex != null}}">
+      <view class="rank-confirm-list" bind:tap="showRankings" hover-class="hoverd">Rankings</view>
+      <view class="rank-confirm-replay" bind:tap="deleteLetter">
+        <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
+        Replay
+      </view>
+    </view>
+    <view class="pot-line">
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 0 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[0]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[0]}}">{{myWords[0]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 1 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[1]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[1]}}">{{myWords[1]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 2 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[2]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[2]}}">{{myWords[2]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 3 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[3]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[3]}}">{{myWords[3]}}</view>
+      </view>
+    </view>
+
+    <view class="pot-line">
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 4 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[4]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[4]}}">{{myWords[4]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 5 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[5]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[5]}}">{{myWords[5]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 6 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[6]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[6]}}">{{myWords[6]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 7 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[7]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[7]}}">{{myWords[7]}}</view>
+      </view>
+    </view>
+
+    <view class="pot-line">
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 8 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[8]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[8]}}">{{myWords[8]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 9 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[9]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[9]}}">{{myWords[9]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 10 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[10]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[10]}}">{{myWords[10]}}</view>
+      </view>
+      <view class="flower-with-pot">
+        <view class="on-pot-flower {{existsWordIndex == 11 ? existsWordClass : ''}} {{bonusIndex == null ? 'win-spin' : ''}}" hidden="{{!myWords[11]}}">
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-petal-wrap">
+            <view class="on-pot-petal"></view>
+          </view>
+          <view class="on-pot-flower-heart"></view>
+        </view>
+        <view class="flower-pot">
+          <view class="soil"></view>
+        </view>
+        <view class="blossom-word" hidden="{{!myWords[11]}}">{{myWords[11]}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="ad"></view>
+</view>
+
+
+<view class="alert-shadow" bind:tap="closeWinAlert" hidden="{{!showWinAlert}}">
+
+  <view class="win-alert" catch:tap="stopBubble">
+    <view class="win-alert-points">
+      <view class="win-kaikaikiki-flower">
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-one-spin'}}">
+            <view class="win-petal">
+            </view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-two-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-three-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-four-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-five-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-petal-wrap {{bonusIndex != null ? '' : 'win-six-spin'}}">
+          <view class="win-petal"></view>
+        </view>
+        <view class="win-flower-heart">{{points}}</view>
+      </view>
+    </view>
+    <view class="congratulations"><text>Congratulations!!!</text></view>
+
+    <view class="rank-list">
+      
+      <!-- 循环排行榜 -->
+      <block wx:for="{{rankResult}}" wx:key="index">
+      <view class="rank-item">
+        <view class="rank-top-user">
+          <image src="{{item.user_avatar}}" mode=""/>
+          <text class="rank-user-name">{{item.user_nickname}}</text>
+        </view>
+        <text class="rank-user-no" catch:tap="switchRankType" hidden="{{showRankType}}">{{item.rank_str}}</text>
+        <text class="rank-user-points" catch:tap="switchRankType" hidden="{{!showRankType}}">{{item.rank_score}} SCORE</text>
+        <image class="crown" wx:if="{{item.rank_num == 1}}" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
+        <image class="crown" wx:elif="{{item.rank_num  == 2}}" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
+        <image class="crown" wx:elif="{{item.rank_num  == 3}}" src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
+      </view>
+      </block>
+    </view>
+
+    <view class="rank-confirm">
+      <view class="rank-confirm-done" catch:tap="showRankings">Rankings</view>
+      <view class="rank-confirm-replay">
+        <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
+        Replay
+      </view>
+    </view>
+  </view>
+</view>

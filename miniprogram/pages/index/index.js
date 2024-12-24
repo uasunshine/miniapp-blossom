@@ -42,8 +42,8 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
-    this.initTodayBlossom() // 初始化题目信息
+    const fromUserId = options.fromUserId
+    this.initTodayBlossom(fromUserId) // 初始化题目信息
 
     this.setData({
       clickAudioContext: wx.createInnerAudioContext(),
@@ -110,8 +110,9 @@ Page({
     // 获取当前页面的参数（例如页面路径+query参数）
     const currentPage = getCurrentPages();
     const pagePath = currentPage[currentPage.length - 1].route; // 当前页面的路径
-    const uid = wx.getStorageSync('uid')
-    const params = `from=`+uid; // 自定义参数
+    const userInfo = app.getLocalUserInfo()
+    const params = 'fromUserId='+userInfo._id; // 自定义参数
+
 
     return {
       title: '我发现了一个有趣的内容！',
@@ -388,7 +389,7 @@ Page({
     // 如果我的排名在前三那么不需要再显示多一个排名
     if (myRank > 3) {
       // 如果不是前三把我的信息加入
-      const myUserInfo = wx.getStorageSync('userInfo')
+      const myUserInfo = app.getLocalUserInfo()
       rankResult.push({
         user_nickname: myUserInfo.nickname,
         user_avatar: myUserInfo.avatar,
@@ -441,7 +442,7 @@ Page({
   },
 
 
-  initTodayBlossom: function() {
+  initTodayBlossom: function(fromUserId) {
 
     let localTodayResult = wx.getStorageSync('todayResult')
     if (localTodayResult) {
@@ -454,6 +455,23 @@ Page({
       if (localTodayBlossom.published_date == app.todayDate()) {
         wx.stopPullDownRefresh();
         this.setTodayBlossom(localTodayBlossom)
+        if (fromUserId) {
+          let userInfo = app.getLocalUserInfo()
+          if (userInfo._id != fromUserId && fromUserId != wx.getStorageSync('lastFromUserId')) {
+            wx.cloud.callFunction({
+              name: 'bindInviteUser',
+              data: {
+                data: {
+                  fromUserId: fromUserId,
+                  toUserId: userInfo._id
+                }
+              },
+              success: (res) => {
+                wx.setStorageSync('lastFromUserId', fromUserId)
+              }
+            })
+          }
+        }
         return
       }
     }
@@ -463,39 +481,62 @@ Page({
       mask: true
     })
     let that = this
-    wx.cloud.callFunction({
-      name: 'initTodayBlossom',
-      data: {
-        published_date: app.todayDate()
-      },
-      success: res => {
-        let result = res.result
-        if (result.todayBlossom) {
-          wx.setStorage({
-            key: 'todayBlossom',
-            data: result.todayBlossom
-          })
-          wx.setStorage({
-            key: 'todayResult',
-            data: result.todayResult
-          })
-          that.setTodayBlossom(result.todayBlossom)
-          that.setTodayResult(result.todayResult)
-        } else {
-          // TODO 提示
-          console.log('初始化题目失败')
-        }
-      },
-      fail: err => {
-        console.log(err)
-      },
-      complete: () => {
-        wx.stopPullDownRefresh();
-        // 无论请求成功与否，都会执行
-        wx.hideLoading();  // 隐藏 loading
+    app.getUserInfo()
+    .then(userInfo => { // 处理邀请人逻辑
+      if (fromUserId && fromUserId != wx.getStorageSync('lastFromUserId')) {
+        wx.cloud.callFunction({
+          name: 'bindInviteUser',
+          data: {
+            data: {
+              fromUserId: fromUserId,
+              toUserId: userInfo._id
+            }
+          },
+          success: (res) => {
+            wx.setStorageSync('lastFromUserId', fromUserId)
+          }
+        })
       }
+      return userInfo
     })
-  },
+    .then(userInfo => {
+      wx.cloud.callFunction({
+        name: 'initTodayBlossom',
+        data: {
+          published_date: app.todayDate(),
+          user_id: userInfo._id
+        },
+        success: res => {
+          let result = res.result;
+          if (result.todayBlossom) {
+            wx.setStorage({
+              key: 'todayBlossom',
+              data: result.todayBlossom
+            });
+            wx.setStorage({
+              key: 'todayResult',
+              data: result.todayResult
+            });
+            that.setTodayBlossom(result.todayBlossom);
+            that.setTodayResult(result.todayResult);
+          } else {
+            console.log('初始化题目失败');
+          }
+        },
+        fail: err => {
+          console.log(err);
+        },
+        complete: () => {
+          wx.stopPullDownRefresh();
+          wx.hideLoading(); // 隐藏 loading
+        }
+      });
+    })
+    .catch(err => {
+      console.error('初始化 userInfo 失败', err);
+      wx.hideLoading();
+    });
+},
 
   setTodayBlossom: function(todayBlossom) {
       this.setData({
@@ -561,7 +602,7 @@ Page({
     })
     let that = this
     let todayBlossom = wx.getStorageSync('todayBlossom')
-    let userInfo = wx.getStorageSync('userInfo')
+    let userInfo = app.getLocalUserInfo()
     wx.cloud.callFunction({
       name: 'updateUserBlossom',
       data: {

@@ -1,3 +1,5 @@
 {
-  "navigationBarTitleText": "Today Rankings"
+  "navigationBarTitleText": "Today Rankings",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
 }
