@@ -25,65 +25,29 @@
   </view>
   <view class="invited-friends">
     <view class="invited-title">Invited Friends</view>
-    <view class="friend-info">
-      <image class="friend-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
-      <view class="name-rank">
-        <text>Bea</text>
-        <view class="rankings">
-          <view>
-            <image src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-          <view>
-            <image src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-          <view>
-            <image src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-        </view>
-      </view>
-    </view>
-    <view class="friend-info">
-      <image class="friend-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
-      <view class="name-rank">
-        <text>BB🐷</text>
-        <view class="rankings">
-          <view>
-            <image src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-          <view>
-            <image src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-          <view>
-            <image src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
+    <block wx:for="{{userInvited}}" wx:key="index">
+      <view class="friend-info">
+        <image class="friend-avatar" src="{{item.avatar}}" mode=""/>
+        <view class="name-rank">
+          <text>{{item.nickname}}</text>
+          <view class="rankings">
+            <view>
+              <image src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
+              <text>{{item.golden_count}}</text>
+            </view>
+            <view>
+              <image src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
+              <text>{{item.silver_count}}</text>
+            </view>
+            <view>
+              <image src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
+              <text>{{item.bronze_count}}</text>
+            </view>
           </view>
         </view>
       </view>
-    </view>
-    <view class="friend-info">
-      <image class="friend-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
-      <view class="name-rank">
-        <text>是皮克传的吧⚽️</text>
-        <view class="rankings">
-          <view>
-            <image src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-          <view>
-            <image src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-          <view>
-            <image src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
-            <text>3</text>
-          </view>
-        </view>
-      </view>
-    </view>
+    </block>
+
+    <view class="no-invited" wx:if="{{!userInvited}}"><text>No invited friends</text></view>
   </view>
 </view>

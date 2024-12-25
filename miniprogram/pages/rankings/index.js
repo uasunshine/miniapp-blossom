@@ -11,7 +11,12 @@ Page({
     pageSize: 10,
     hasMore: true,
     noData: null,
-    showRankType: false
+    showRankType: true,
+    showAll: true,
+    friendRankList: [],
+    friendPageNo: 1,
+    friendHasMore: true,
+    friendNoData: null
   },
 
   /**
@@ -19,6 +24,7 @@ Page({
    */
   onLoad(options) {
     this.initRankList()
+    this.initFriendRankList()
   },
 
   /**
@@ -53,10 +59,17 @@ Page({
    * 页面相关事件处理函数--监听用户下拉动作
    */
   onPullDownRefresh() {
-    wx.setStorageSync('rankListInfo', null)
-    this.data.pageNo = 1
-    this.data.rankList = []
-    this.initRankList()
+    if (this.data.showAll) {
+      wx.setStorageSync('rankListInfo', null)
+      this.data.pageNo = 1
+      this.data.rankList = []
+      this.initRankList()
+    } else {
+      wx.setStorageSync('friendRankListInfo', null)
+      this.data.friendPageNo = 1
+      this.data.friendRankList = []
+      this.initFriendRankList()
+    }
   },
 
   /**
@@ -118,8 +131,15 @@ Page({
           data: localRankListInfo
         })
       }
-      if (!rankList || rankList.length < this.data.pageSize) {
+      if (!rankList && this.data.pageNo == 1) {
+        this.setData({
+          noData: true
+        })
+      } else if (!rankList || rankList.length < this.data.pageSize) {
         this.data.hasMore = false
+        this.setData({
+          hasMore: false
+        })
         this.data.pageNo--
       }
       wx.hideLoading()
@@ -131,7 +151,7 @@ Page({
     rankList.forEach(item => {
       item.rank_str = app.formatRank(item.rank_num);
     })
-    const noData = rankList.length > 0 ? false : true
+    const noData = rankList.length >= 0 ? false : true
     this.setData({
       rankList: rankList,
       noData: noData
@@ -142,6 +162,86 @@ Page({
     this.data.showRankType = !this.data.showRankType
     this.setData({
       showRankType: this.data.showRankType
+    })
+  },
+
+  switchRankList: function () {
+    this.data.showAll = !this.data.showAll
+    this.setData({
+      showAll: this.data.showAll
+    })
+  },
+
+
+  initFriendRankList() {
+    let localRankListInfo = wx.getStorageSync('friendRankListInfo')
+
+    if (localRankListInfo) {
+      if (localRankListInfo.pageNo == this.data.friendPageNo && localRankListInfo.list.length != 0) {
+        this.showFriendRankList(localRankListInfo.list)
+        return
+      }
+    } else {
+      localRankListInfo = {
+        list: [],
+        pageNo: this.data.friendPageNo
+      }
+    }
+
+    wx.showLoading({
+      title: 'Loading...',
+      mask: true
+    })
+    let that = this
+    let todayBlossom = wx.getStorageSync('todayBlossom')
+    let userInfo = app.getLocalUserInfo()
+    wx.cloud.callFunction({
+      name: 'initTodayRank',
+      data: {
+        pageNo: that.data.friendPageNo,
+        pageSize: that.data.pageSize,
+        blossomId: todayBlossom._id,
+        justFriend: true,
+        fromUserId: userInfo._id
+      }
+    })
+    .then(res => {
+      let rankList = res.result
+      if (rankList) {
+        localRankListInfo.list = localRankListInfo.list.concat(rankList)
+        this.data.friendRankList = this.data.friendRankList.concat(rankList)
+        this.showFriendRankList(this.data.friendRankList)
+        localRankListInfo.pageNo = that.data.friendPageNo
+        wx.setStorage({
+          key: 'friendRankListInfo',
+          data: localRankListInfo
+        })
+      }
+      if (!rankList && this.data.friendPageNo == 1) {
+        this.setData({
+          friendNoData: true
+        })
+      } else if (!rankList || rankList.length < this.data.friendPageNo) {
+        this.data.friendHasMore = false
+        this.setData({
+          friendHasMore: false
+        })
+        this.data.friendPageNo--
+      }
+      wx.hideLoading()
+      wx.stopPullDownRefresh();
+    })
+  },
+
+
+  showFriendRankList(rankList) {
+    rankList.forEach(item => {
+      item.rank_str = app.formatRank(item.rank_num);
+    })
+    const noData = rankList.length >= 0 ? false : true
+    this.setData({
+      friendRankList: rankList,
+      friendNoData: noData
     })
   },
 })

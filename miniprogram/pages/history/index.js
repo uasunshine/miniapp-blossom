@@ -152,5 +152,17 @@ Page({
     wx.navigateTo({
       url: '/pages/playPast/index?date='+date,
     })
+  },
+
+  replay: function (e) {
+    let date = e.currentTarget.dataset.date
+    let pastGame = wx.getStorageSync('pastGame')
+    if (pastGame && pastGame.hasOwnProperty(date)) {
+      pastGame[date].result = null
+      wx.setStorageSync('pastGame', pastGame)
+    }
+    wx.navigateTo({
+      url: '/pages/playPast/index?date='+date,
+    })
   }
 })

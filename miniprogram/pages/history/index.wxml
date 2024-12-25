@@ -40,7 +40,10 @@
           </view>
         </view>
         <view class="history-list-item-btn">
-          <view class="replay" wx:if="{{item.play_type == 'replay'}}"><image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>Replay</view>
+          <view class="replay" wx:if="{{item.play_type == 'replay'}}" bind:tap="replay" data-date="{{item.published_date}}" >
+            <!-- <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/> -->
+            Replay
+          </view>
           <view class="continue" bind:tap="toPlay" data-date="{{item.published_date}}" wx:elif="{{item.play_type == 'continue'}}">Continue</view>
           <view class="play" bind:tap="toPlay" data-date="{{item.published_date}}" wx:elif="{{item.play_type == 'play'}}">Play</view>
         </view>

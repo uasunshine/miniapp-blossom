@@ -55,8 +55,8 @@
     </view>
     <view class="confirm-after-win" hidden="{{bonusIndex != null}}">
       <view class="rank-confirm-list" bind:tap="showRankings" hover-class="hoverd">Rankings</view>
-      <view class="rank-confirm-replay" bind:tap="deleteLetter">
-        <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
+      <view class="rank-confirm-replay" bind:tap="replay">
+        <!-- <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/> -->
         Replay
       </view>
     </view>
@@ -448,8 +448,8 @@
 
     <view class="rank-confirm">
       <view class="rank-confirm-done" catch:tap="showRankings">Rankings</view>
-      <view class="rank-confirm-replay">
-        <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/>
+      <view class="rank-confirm-replay" bind:tap="replay">
+        <!-- <image src="/images/icons/ad_icon.svg" mode="scaleToFill"/> -->
         Replay
       </view>
     </view>

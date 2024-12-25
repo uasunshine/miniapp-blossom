@@ -5,10 +5,10 @@
 <view class="ranking-list">
   <view class="ranking-list-container">
     <view class="ranking-type">
-      <view class="show ranking-type-all">All Players</view>
-      <view class="ranking-type-friends">Invited Friends</view>
+      <view class="{{showAll ? 'show' : ''}} ranking-type-all" bind:tap="switchRankList">All Players</view>
+      <view class="{{!showAll ? 'show' : ''}} ranking-type-friends" bind:tap="switchRankList">Invited Friends</view>
     </view>
-    <view class="all-player-rank">
+    <view class="all-player-rank" hidden="{{!showAll}}">
       <block wx:for="{{rankList}}" wx:key="index">
         <view class="ranking-list-item">
           <view class="ranking-user">
@@ -28,75 +28,27 @@
       <view class="no-ranking" wx:if="{{noData === true}}"><text>No ranking data yet</text></view>
     </view>
 
-    <view class="invited-player-rank" hidden="1">
-      <view class="ranking-list-item">
-        <view class="ranking-user">
-          <text class="ranking-no">1st</text>
-          <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
-          <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
-          <text class="rank-user-name">不回去了☀️</text>
+    <view class="invited-player-rank" hidden="{{showAll}}">
+      <block wx:for="{{friendRankList}}" wx:key="index">
+        <view class="ranking-list-item">
+          <view class="ranking-user">
+            <image class="crown" wx:if="{{item.rank_num == 1}}" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
+            <image class="crown" wx:elif="{{item.rank_num == 2}}" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
+            <image class="crown" wx:elif="{{item.rank_num == 3}}" src="/images/icons/bronze_crown.svg" mode="scaleToFill"/>
+            <image class="user-avatar" src="{{item.user_avatar}}" mode="scaleToFill"/>
+            <text class="rank-user-name">{{item.user_nickname}}</text>
+          </view>
+          <view class="ranking-date">
+            <text class="ranking-no" bind:tap="switchRankType" hidden="{{!showRankType}}">{{item.rank_str}}</text>
+            <text class="ranking-score" bind:tap="switchRankType" hidden="{{showRankType}}">{{item.rank_score}} SCORE</text>
+          </view>
         </view>
-        <view class="ranking-date">
-          <text class="ranking-score">80 SCORE</text>
-        </view>
-      </view>
-      <view class="ranking-list-item">
-        <view class="ranking-user">
-          <text class="ranking-no">1st</text>
-          <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
-          <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
-          <text class="rank-user-name">是皮卡传的吧⚽️</text>
-        </view>
-        <view class="ranking-date">
-          <text class="ranking-score">68 SCORE</text>
-        </view>
-      </view>
-      <view class="ranking-list-item">
-        <view class="ranking-user">
-          <text class="ranking-no">1st</text>
-          <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
-          <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
-          <text class="rank-user-name">不回去了哈哈哈哈我也不想说啥我的</text>
-        </view>
-        <view class="ranking-date">
-          <text class="ranking-score">80 SCORE</text>
-        </view>
-      </view>
-      <view class="ranking-list-item">
-        <view class="ranking-user">
-          <text class="ranking-no">1st</text>
-          <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
-          <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
-          <text class="rank-user-name">是皮卡传的吧</text>
-        </view>
-        <view class="ranking-date">
-          <text class="ranking-score">68 SCORE</text>
-        </view>
-      </view>
-      <view class="ranking-list-item">
-        <view class="ranking-user">
-          <text class="ranking-no">1st</text>
-          <image class="crown" src="/images/icons/golden_crown.svg" mode="scaleToFill"/>
-          <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIz6AFKQvH6L0CaOYl6av8C6frU8wsJWCP837zJxDv7f9o7GBHst2AaYichLyPribLDB8fOQSuT67fQ/132" mode=""/>
-          <text class="rank-user-name">不回去了</text>
-        </view>
-        <view class="ranking-date">
-          <text class="ranking-score">80 SCORE</text>
-        </view>
-      </view>
-      <view class="ranking-list-item">
-        <view class="ranking-user">
-          <text class="ranking-no">1st</text>
-          <image class="crown" src="/images/icons/silver_crown.svg" mode="scaleToFill"/>
-          <image class="user-avatar" src="https://thirdwx.qlogo.cn/mmopen/vi_32/PiajxSqBRaEIPCafpRp6bfNjmiaRKqasBQgpTyGjXS0JVnPibbwGnjWmDXoAzVVvn4t7MLyImENK8JruLqkCZNr6zz70DXeH8AXCRFBjFqS8PLh8jRFlGWhNw/132" mode=""/>
-          <text class="rank-user-name">是皮卡传的吧</text>
-        </view>
-        <view class="ranking-date">
-          <text class="ranking-score">68 SCORE</text>
-        </view>
-      </view>
+      </block>
+
+      <view class="no-ranking" wx:if="{{friendNoData === true}}"><text>No ranking data yet</text></view>
     </view>
   </view>
 
-  <view class="no-more-data" wx:if="{{!hasMore}}">No more ranking data</view>
+  <view class="no-more-data" wx:if="{{!hasMore && showAll}}">No more ranking data</view>
+  <view class="no-more-data" wx:elif="{{!friendHasMore && !showAll}}">No more ranking data</view>
 </view>

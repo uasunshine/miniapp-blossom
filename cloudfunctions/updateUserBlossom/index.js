@@ -25,7 +25,7 @@ exports.main = async (event, context) => {
           data: event.data
         });
       
-      saveResultId = event.data._id
+      saveResultId = docId
     } else {
       // 没有 _id，插入新数据
       saveResult = await db.collection("user_blossom")

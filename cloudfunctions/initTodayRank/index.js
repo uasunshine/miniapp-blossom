@@ -12,19 +12,47 @@ exports.main = async (event, context) => {
   const pageNo = event.pageNo
   const pageSize = event.pageSize
 
-  // 获取今日用户的排行顺序
-  let rankList = await db.collection('user_blossom')
-    .field({
-      words: false
-    })
-    .where({
-      blossom_id: event.blossomId,
-    })
-    .limit(pageSize)
-    .skip((pageNo - 1) * pageSize)
-    .orderBy('rank_score', 'desc')
-    .orderBy('updated_at', 'asc')
-    .get();
+  const justFriend = event.justFriend
+  
+  let rankList
+  if (justFriend === true) {
+    // 得到我邀请的人集合
+    let myInvitedFriend = await db.collection('user_invited')
+      .where({
+        from_user_id: event.fromUserId
+      })
+      .get();
+    
+    const invitedUserIds = myInvitedFriend.data.map(item => item.to_user_id);  // 提取 邀请的user_id
+
+    rankList = await db.collection('user_blossom')
+      .field({
+        words: false
+      })
+      .where({
+        blossom_id: event.blossomId,
+        user_id: _.in(invitedUserIds)
+      })
+      .limit(pageSize)
+      .skip((pageNo - 1) * pageSize)
+      .orderBy('rank_score', 'desc')
+      .orderBy('updated_at', 'asc')
+      .get();
+  } else {
+    // 获取今日用户的排行顺序
+    rankList = await db.collection('user_blossom')
+      .field({
+        words: false
+      })
+      .where({
+        blossom_id: event.blossomId,
+      })
+      .limit(pageSize)
+      .skip((pageNo - 1) * pageSize)
+      .orderBy('rank_score', 'desc')
+      .orderBy('updated_at', 'asc')
+      .get();
+  }
 
   console.log(rankList)
   if (rankList.data.length === 0) {

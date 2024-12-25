@@ -121,9 +121,9 @@ Page({
     const params = `date=`+this.data.pastDate+'&fromUserId='+userInfo._id; // 自定义参数
 
     return {
-      title: '我发现了一个有趣的内容！',
+      title: '听说你词汇量不错?PK一下啊',
       path: `${pagePath}?${params}`, // 带有自定义参数的页面路径
-      imageUrl: '', // 可以设置分享图
+      imageUrl: 'cloud://dev-3gd1fx5k95259d38.6465-dev-3gd1fx5k95259d38-1333154982/default_avatar/share.jpg', // 可以设置分享图
     };
   },
 
@@ -449,8 +449,8 @@ Page({
             name: 'bindInviteUser',
             data: {
               data: {
-                fromUserId: fromUserId,
-                toUserId: userInfo._id
+                from_user_id: fromUserId,
+                to_user_id: userInfo._id
               }
             },
             success: (res) => {
@@ -490,8 +490,8 @@ Page({
             name: 'bindInviteUser',
             data: {
               data: {
-                fromUserId: fromUserId,
-                toUserId: userInfo._id
+                from_user_id: fromUserId,
+                to_user_id: userInfo._id
               }
             },
             success: (res) => {
@@ -646,5 +646,23 @@ Page({
         wx.hideLoading();  // 隐藏 loading
       }
     })
+  },
+  replay: function () {
+    let pastGame = wx.getStorageSync('pastGame')
+    let result = pastGame[this.data.pastDate].result
+    let todayResult = {
+      words: [],
+      rank_score: 0,
+      bonusIndex: 0,
+      _id: result._id
+    }
+    pastGame[this.data.pastDate].result = todayResult
+    wx.setStorageSync('pastGame', pastGame)
+    this.setData({
+      bonusIndex: 0,
+      myWords: [],
+      points: 0,
+    })
+    this.closeWinAlert()
   }
 })

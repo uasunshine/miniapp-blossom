@@ -6,13 +6,15 @@ Page({
    * 页面的初始数据
    */
   data: {
-    userInfo: {}
+    userInfo: {},
+    userInvited: null
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.getUserInvited()
   },
 
   /**
@@ -103,7 +105,7 @@ Page({
             });
             // 更新页面数据
             this.setData({
-              avatarUrl: newAvatar,
+              userInfo: userInfo,
             });
           },
           fail: err => {
@@ -165,5 +167,41 @@ Page({
         duration: 1500
       });
     });
+  },
+
+  getUserInvited: function () {
+    let localUserInvited = wx.getStorageSync('userInvited')
+    if (localUserInvited) {
+      this.setData({
+        userInvited: localUserInvited
+      })
+      return 
+    }
+
+
+    wx.showLoading({
+      title: 'Loading...',
+      mask: true
+    })
+
+    let userInfo = app.getLocalUserInfo()
+    wx.cloud.callFunction({
+      name: 'getUserInvited',
+      data: {
+        fromUserId: userInfo._id
+      }
+    })
+    .then(res => {
+      if (res.result) {
+        this.setData({
+          userInvited: res.result
+        })
+        wx.setStorageSync('userInvited', res.result)
+      }
+      wx.hideLoading()
+    })
+    .catch(err => {
+      wx.hideLoading()
+    })
   }
 })
