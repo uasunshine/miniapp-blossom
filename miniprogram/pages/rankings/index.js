@@ -94,9 +94,23 @@ Page({
     let localRankListInfo = wx.getStorageSync('rankListInfo')
 
     if (localRankListInfo) {
-      if (localRankListInfo.pageNo == this.data.pageNo && localRankListInfo.list.length != 0) {
-        this.showRankList(localRankListInfo.list)
-        return
+      if (localRankListInfo.list.length == 0) {
+        this.setData({
+          noData: true
+        })
+        return;
+      }
+      let latestRank = localRankListInfo.list[0]
+      if (latestRank.published_date == app.todayDate()) {
+        if (localRankListInfo.pageNo == this.data.pageNo && localRankListInfo.list.length != 0) {
+          this.showRankList(localRankListInfo.list)
+          return
+        }
+      } else {
+        localRankListInfo = {
+          list: [],
+          pageNo: this.data.pageNo
+        }
       }
     } else {
       localRankListInfo = {
@@ -126,11 +140,11 @@ Page({
         this.data.rankList = this.data.rankList.concat(rankList)
         this.showRankList(this.data.rankList)
         localRankListInfo.pageNo = that.data.pageNo
-        wx.setStorage({
-          key: 'rankListInfo',
-          data: localRankListInfo
-        })
       }
+      wx.setStorage({
+        key: 'rankListInfo',
+        data: localRankListInfo
+      })
       if (!rankList && this.data.pageNo == 1) {
         this.setData({
           noData: true
@@ -140,7 +154,9 @@ Page({
         this.setData({
           hasMore: false
         })
-        this.data.pageNo--
+        if (this.data.pageNo != 1) {
+          this.data.pageNo--
+        }
       }
       wx.hideLoading()
       wx.stopPullDownRefresh();
@@ -177,9 +193,23 @@ Page({
     let localRankListInfo = wx.getStorageSync('friendRankListInfo')
 
     if (localRankListInfo) {
-      if (localRankListInfo.pageNo == this.data.friendPageNo && localRankListInfo.list.length != 0) {
-        this.showFriendRankList(localRankListInfo.list)
-        return
+      if (localRankListInfo.list.length == 0) {
+        this.setData({
+          friendNoData: true
+        })
+        return;
+      }
+      let latestRank = localRankListInfo.list[0]
+      if (latestRank.published_date == app.todayDate()) {
+        if (localRankListInfo.pageNo == this.data.friendPageNo && localRankListInfo.list.length != 0) {
+          this.showFriendRankList(localRankListInfo.list)
+          return
+        }
+      } else {
+        localRankListInfo = {
+          list: [],
+          pageNo: this.data.pageNo
+        }
       }
     } else {
       localRankListInfo = {
@@ -212,11 +242,12 @@ Page({
         this.data.friendRankList = this.data.friendRankList.concat(rankList)
         this.showFriendRankList(this.data.friendRankList)
         localRankListInfo.pageNo = that.data.friendPageNo
-        wx.setStorage({
-          key: 'friendRankListInfo',
-          data: localRankListInfo
-        })
       }
+      wx.setStorage({
+        key: 'friendRankListInfo',
+        data: localRankListInfo
+      })
+      console.log(rankList)
       if (!rankList && this.data.friendPageNo == 1) {
         this.setData({
           friendNoData: true
@@ -226,7 +257,9 @@ Page({
         this.setData({
           friendHasMore: false
         })
-        this.data.friendPageNo--
+        if (this.data.friendPageNo == 1) {
+          this.data.friendPageNo--
+        }
       }
       wx.hideLoading()
       wx.stopPullDownRefresh();

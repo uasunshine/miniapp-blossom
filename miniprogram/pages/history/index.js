@@ -78,8 +78,11 @@ Page({
 
     let blossomList = wx.getStorageSync('blossomList')
     if (blossomList) {
-      this.setBlossom(blossomList)
-      return;
+      let latestBlossom = blossomList[0]
+      if (latestBlossom.published_date == app.todayDate()) {
+        this.setBlossom(blossomList)
+        return;
+      }
     }
 
     wx.showLoading({

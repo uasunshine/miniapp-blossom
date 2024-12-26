@@ -441,6 +441,11 @@ Page({
     })
   },
 
+  toRanking: function () {
+    wx.navigateTo({
+      url: '/pages/rankings/index',
+    })
+  },
 
   initTodayBlossom: function(fromUserId) {
 
@@ -640,19 +645,33 @@ Page({
   },
 
   replay: function () {
-    let todayResult = wx.getStorageSync('todayResult')
-    let newResult = {
-      words: [],
-      rank_score: 0,
-      bonusIndex: 0,
-      _id: todayResult._id
-    }
-    wx.setStorageSync('todayResult', newResult)
-    this.setData({
-      bonusIndex: 0,
-      myWords: [],
-      points: 0,
+    wx.showModal({
+      title: 'Confirm To Replay',
+      content: 'Replaying will clear all the words you just combined but not the ranking score you just made untill you success again, are you sure to replay?',
+      cancelText: 'No',
+      confirmText: 'Yes',
+      complete: (res) => {
+        if (res.cancel) {
+          this.closeWinAlert()
+        }
+    
+        if (res.confirm) {
+          let todayResult = wx.getStorageSync('todayResult')
+          let newResult = {
+            words: [],
+            rank_score: 0,
+            bonusIndex: 0,
+            _id: todayResult._id
+          }
+          wx.setStorageSync('todayResult', newResult)
+          this.setData({
+            bonusIndex: 0,
+            myWords: [],
+            points: 0,
+          })
+          this.closeWinAlert()
+        }
+      }
     })
-    this.closeWinAlert()
   }
 })

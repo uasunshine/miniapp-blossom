@@ -40,7 +40,8 @@ exports.main = async (event, context) => {
           avatar: randomAvatar,
           golden_count: 0,
           silver_count: 0,
-          bronze_count: 0
+          bronze_count: 0,
+          created_at: event.created_at
         }
       });
 

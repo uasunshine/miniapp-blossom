@@ -648,21 +648,35 @@ Page({
     })
   },
   replay: function () {
-    let pastGame = wx.getStorageSync('pastGame')
-    let result = pastGame[this.data.pastDate].result
-    let todayResult = {
-      words: [],
-      rank_score: 0,
-      bonusIndex: 0,
-      _id: result._id
-    }
-    pastGame[this.data.pastDate].result = todayResult
-    wx.setStorageSync('pastGame', pastGame)
-    this.setData({
-      bonusIndex: 0,
-      myWords: [],
-      points: 0,
+    wx.showModal({
+      title: 'Confirm To Replay',
+      content: 'Replaying will clear all the words you just combined but not the ranking score you just made untill you success again, are you sure to replay?',
+      cancelText: 'No',
+      confirmText: 'Yes',
+      complete: (res) => {
+        if (res.cancel) {
+          this.closeWinAlert()
+        }
+    
+        if (res.confirm) {
+          let pastGame = wx.getStorageSync('pastGame')
+          let result = pastGame[this.data.pastDate].result
+          let todayResult = {
+            words: [],
+            rank_score: 0,
+            bonusIndex: 0,
+            _id: result._id
+          }
+          pastGame[this.data.pastDate].result = todayResult
+          wx.setStorageSync('pastGame', pastGame)
+          this.setData({
+            bonusIndex: 0,
+            myWords: [],
+            points: 0,
+          })
+          this.closeWinAlert()
+        }
+      }
     })
-    this.closeWinAlert()
   }
 })

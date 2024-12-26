@@ -4,6 +4,7 @@
 <view class="history" bind:tap="toHistory"><image src="/images/icons/list.svg" mode="scaleToFill"/></view>
 <view class="user-pk"><image src="/images/icons/pk.svg" mode="scaleToFill"/><button open-type="share"></button></view>
 <view class="user-avatar" bind:tap="toUser"><image src="/images/icons/avatar.svg" mode="scaleToFill"/></view>
+<view class="ranking-icon" bind:tap="toRanking"><image src="/images/icons/ranking.svg"  mode="scaleToFill"/></view>
 <view class="sound" bind:tap="switchSound"><image src="{{sound ? '/images/icons/sound.svg' : '/images/icons/no_sound.svg'}}" mode="scaleToFill"/></view>
 
 <!-- 上半部分 -->

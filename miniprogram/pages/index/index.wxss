@@ -50,7 +50,7 @@
   align-items: center;
 }
 
-.sound {
+.ranking-icon {
   position: absolute;
   width: 50rpx;
   height: 50rpx;
@@ -58,6 +58,18 @@
   background-color: rgb(49, 119, 206);
   display: flex;
   left: 350rpx;
+  justify-content: center;
+  align-items: center;
+}
+
+.sound {
+  position: absolute;
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 100%;
+  background-color: rgb(49, 119, 206);
+  display: flex;
+  left: 430rpx;
   justify-content: center;
   align-items: center;
 }
@@ -78,7 +90,8 @@
 .history image,
 .help image,
 .sound image,
-.user-avatar image
+.user-avatar image,
+.ranking-icon image
  {
   height: 80%;
 }

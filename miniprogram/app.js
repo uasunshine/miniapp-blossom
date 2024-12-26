@@ -18,7 +18,7 @@ App({
     }
 
     this.globalData = {};
-    this.initUserInfo()
+    // this.initUserInfo()
   },
 
   formatRank: function (rank) {
@@ -54,6 +54,9 @@ App({
     return new Promise((resolve, reject) => {
       wx.cloud.callFunction({
         name: 'initUserInfo',
+        data: {
+          created_at: this.getCurrentFormattedTime(),
+        },
         success: res => {
           let userInfo = res.result;
           wx.setStorageSync('userInfo', userInfo);
