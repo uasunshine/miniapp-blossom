@@ -1,15 +1,29 @@
 {
   "setting": {
     "compileHotReLoad": true,
-    "urlCheck": true
+    "urlCheck": false
   },
   "condition": {
     "miniprogram": {
       "list": [
         {
+          "name": "绑定邀请",
+          "pathName": "pages/index/index",
+          "query": "fromUserId=3",
+          "scene": null,
+          "launchMode": "default"
+        },
+        {
           "name": "pages/index/index",
           "pathName": "pages/index/index",
-          "query": "fromUserId=b834edac67698efc00364a9b43e2f0ed",
+          "query": "from_user_id=3",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/apiTest/index",
+          "pathName": "pages/apiTest/index",
+          "query": "",
           "launchMode": "default",
           "scene": null
         },

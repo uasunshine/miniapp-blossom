@@ -72,65 +72,45 @@ Page({
       title: 'Uploading...',
       mask: true
     });
-  
-    // 上传头像文件到云存储
-    const cloudPath = `user_avatars/${Date.now()}_${Math.floor(Math.random() * 1000)}.png`; // 自定义存储路径
-  
-    wx.cloud.uploadFile({
-      cloudPath, // 云存储路径
-      filePath: avatarUrl, // 本地文件路径
-      success: uploadRes => {
-        console.log('上传成功：', uploadRes.fileID); // 返回的文件 ID
-        const newAvatar = uploadRes.fileID;
-  
-        // 获取用户信息
-        let userInfo = app.getLocalUserInfo()
-  
-        // 调用云函数更新用户信息
-        wx.cloud.callFunction({
-          name: 'updateUser',
-          data: {
-            data: {
-              _id: userInfo._id, // 用户ID
-              avatar: newAvatar, // 更新后的头像文件ID
-            }
-          },
-          success: res => {
-            console.log('更新成功：', res);
-            // 更新本地缓存
-            userInfo.avatar = newAvatar;
-            wx.setStorage({
-              key: 'userInfo',
-              data: userInfo
-            });
-            // 更新页面数据
-            this.setData({
-              userInfo: userInfo,
-            });
-          },
-          fail: err => {
-            wx.showToast({
-              title: '更新失败，请重试',
-              icon: 'none',
-              duration: 1500
-            });
-          },
-          complete: () => {
-            wx.hideLoading(); // 隐藏 loading
-          }
+
+    const apiService = require('../../utils/api.js');
+
+    // 上传头像文件
+    apiService.uploadFile(avatarUrl).then(uploadRes => {
+      console.log('上传成功：', uploadRes.data);
+      const newAvatar = uploadRes.data.url || uploadRes.data.fileId;
+
+      // 获取用户信息
+      let userInfo = app.getLocalUserInfo()
+
+      // 调用API更新用户信息
+      return apiService.updateUser({
+          _id: userInfo._id, // 用户ID
+          avatar: newAvatar, // 更新后的头像文件ID
+      }).then(res => {
+        console.log('更新成功：', res);
+        // 更新本地缓存
+        userInfo.avatar = newAvatar;
+        wx.setStorage({
+          key: 'userInfo',
+          data: userInfo
         });
-      },
-      fail: uploadErr => {
-        console.error('上传失败：', uploadErr);
-        wx.showToast({
-          title: '上传失败，请重试',
-          icon: 'none',
-          duration: 1500
+        // 更新页面数据
+        this.setData({
+          userInfo: userInfo,
         });
-        wx.hideLoading(); // 隐藏 loading
-      }
+      });
+    }).catch(err => {
+      console.error('上传或更新失败：', err);
+      wx.showToast({
+        title: '操作失败，请重试',
+        icon: 'none',
+        duration: 1500
+      });
+    }).finally(() => {
+      wx.hideLoading(); // 隐藏 loading
     });
-  },  
+  },
 
   editNickname: function() {
     wx.navigateTo({
@@ -150,22 +130,23 @@ Page({
       title: 'Loading...',
       mask: true
     })
-    wx.cloud.callFunction({
-      name: 'initUserInfo'
-    }).then(res => {
-      let userInfo = res.result
+    const apiService = require('../../utils/api.js');
+    apiService.initUserInfo().then(res => {
+      let userInfo = res.data
       wx.setStorageSync('userInfo', userInfo)
       wx.setStorageSync('userInfoDate', app.todayDate()) // 用户最新资料的时间
       this.setData({
         userInfo: userInfo
       })
-      wx.hideLoading()
     }).catch(err => {
+      console.error('刷新用户信息失败:', err);
       wx.showToast({
         title: '出现错误，请重试',
         icon: 'none',
         duration: 1500
       });
+    }).finally(() => {
+      wx.hideLoading()
     });
   },
 
@@ -175,9 +156,8 @@ Page({
       this.setData({
         userInvited: localUserInvited
       })
-      return 
+      return
     }
-
 
     wx.showLoading({
       title: 'Loading...',
@@ -185,22 +165,19 @@ Page({
     })
 
     let userInfo = app.getLocalUserInfo()
-    wx.cloud.callFunction({
-      name: 'getUserInvited',
-      data: {
-        fromUserId: userInfo._id
-      }
-    })
-    .then(res => {
-      if (res.result) {
+    const apiService = require('../../utils/api.js');
+    apiService.getUserInvited({
+      fromUserId: userInfo._id
+    }).then(res => {
+      if (res.data) {
         this.setData({
-          userInvited: res.result
+          userInvited: res.data.data
         })
-        wx.setStorageSync('userInvited', res.result)
+        wx.setStorageSync('userInvited', res.data.data)
       }
-      wx.hideLoading()
-    })
-    .catch(err => {
+    }).catch(err => {
+      console.error('获取邀请用户失败:', err);
+    }).finally(() => {
       wx.hideLoading()
     })
   }

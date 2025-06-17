@@ -46,7 +46,11 @@ Page({
 
     this.data.pastDate = options.date
     let fromUserId = options.fromUserId
-    this.initTodayBlossom(options.date, fromUserId) // 初始化题目信息
+
+    // 延迟初始化，确保app完全加载
+    setTimeout(() => {
+      this.initTodayBlossom(options.date, fromUserId) // 初始化题目信息
+    }, 100);
 
     wx.setNavigationBarTitle({
       title: app.formatDate(this.data.pastDate)+ ', '+(new Date()).getFullYear(),
@@ -445,18 +449,17 @@ Page({
       if (fromUserId) {
         let userInfo = app.getLocalUserInfo()
         if (userInfo._id != fromUserId && fromUserId != wx.getStorageSync('lastFromUserId')) {
-          wx.cloud.callFunction({
-            name: 'bindInviteUser',
+          const apiService = require('../../utils/api.js');
+          apiService.bindInviteUser({
             data: {
-              data: {
-                from_user_id: fromUserId,
-                to_user_id: userInfo._id
-              }
-            },
-            success: (res) => {
-              wx.setStorageSync('lastFromUserId', fromUserId)
+              from_user_id: fromUserId,
+              to_user_id: userInfo._id
             }
-          })
+          }).then((res) => {
+            wx.setStorageSync('lastFromUserId', fromUserId)
+          }).catch(err => {
+            console.error('绑定邀请用户失败:', err);
+          });
         }
       }
       return
@@ -486,62 +489,67 @@ Page({
     app.getUserInfo()
       .then(userInfo => {
         if (fromUserId && fromUserId != wx.getStorageSync('lastFromUserId')) {
-          wx.cloud.callFunction({
-            name: 'bindInviteUser',
+          const apiService = require('../../utils/api.js');
+          apiService.bindInviteUser({
             data: {
-              data: {
-                from_user_id: fromUserId,
-                to_user_id: userInfo._id
-              }
-            },
-            success: (res) => {
-              wx.setStorageSync('lastFromUserId', fromUserId)
+              from_user_id: fromUserId,
+              to_user_id: userInfo._id
             }
-          })
+          }).then((res) => {
+            wx.setStorageSync('lastFromUserId', fromUserId)
+          }).catch(err => {
+            console.error('绑定邀请用户失败:', err);
+          });
         }
         return userInfo
       })
       .then(userInfo=>{
-        wx.cloud.callFunction({
-          name: 'initTodayBlossom',
-          data: {
-            published_date: pastDate,
-            user_id: userInfo._id
-          },
-          success: res => {
-            let result = res.result
-            if (result.todayBlossom) {
-              if (pastGame.hasOwnProperty(pastDate)) {
-                pastGame[pastDate].blossom = result.todayBlossom
-                pastGame[pastDate].result = result.todayResult
-              } else {
-                pastGame[pastDate] = {
-                  'blossom': result.todayBlossom,
-                  'result': result.todayResult
-                }
-              }
-              that.setPastDayBlossom(result.todayBlossom)
-              that.setPastDayResult(result.todayResult)
-              wx.setStorageSync('pastGame', pastGame)
+        const apiService = require('../../utils/api.js');
+        return apiService.initTodayBlossom({
+          published_date: pastDate,
+          user_id: userInfo._id
+        }).then(res => {
+          let result = res.data.data
+          if (result.todayBlossom) {
+            if (pastGame.hasOwnProperty(pastDate)) {
+              pastGame[pastDate].blossom = result.todayBlossom
+              pastGame[pastDate].result = result.todayResult
             } else {
-              // TODO 提示
-              console.log('初始化题目失败')
+              pastGame[pastDate] = {
+                'blossom': result.todayBlossom,
+                'result': result.todayResult
+              }
             }
-          },
-          fail: err => {
-            console.log(err)
-          },
-          complete: () => {
-            wx.stopPullDownRefresh();
-            // 无论请求成功与否，都会执行
-            wx.hideLoading();  // 隐藏 loading
+            that.setPastDayBlossom(result.todayBlossom)
+            that.setPastDayResult(result.todayResult)
+            wx.setStorageSync('pastGame', pastGame)
+          } else {
+            // TODO 提示
+            console.log('初始化题目失败')
           }
-        })
+        }).catch(err => {
+          console.error('初始化过往题目失败:', err);
+        }).finally(() => {
+          wx.stopPullDownRefresh();
+          // 无论请求成功与否，都会执行
+          wx.hideLoading();  // 隐藏 loading
+        });
      })
   },
 
 
   setPastDayBlossom: function(pastBlossom) {
+    // 添加防护代码，确保数据结构正确
+    if (!pastBlossom) {
+      console.error('pastBlossom is null or undefined');
+      return;
+    }
+
+    if (pastBlossom.letters.length < 6) {
+      console.error('pastBlossom.letters length is less than 6:', pastBlossom.letters);
+      return;
+    }
+
     this.setData({
       letterCenter: pastBlossom.center,
       letters: pastBlossom.letters,
@@ -612,39 +620,35 @@ Page({
     let that = this
     let pastDayBlossom = pastGame[this.data.pastDate].blossom
     let userInfo = app.getLocalUserInfo()
-    wx.cloud.callFunction({
-      name: 'updateUserBlossom',
+    const apiService = require('../../utils/api.js');
+    apiService.updateUserBlossom({
       data: {
-        data: {
-          _id: pastDayResult._id,
-          words: pastDayWords,
-          rank_score: pastDayScore,
-          blossom_id: pastDayBlossom._id,
-          user_id: userInfo._id,
-          updated_at: app.getCurrentFormattedTime(),
-          published_date: pastDayBlossom.published_date
-        }
-      },
-      success: res => {
-        let pastDayResultId = res.result.saveResultId
-        // 更新记录ID到本地缓存
-        pastDayResult._id = pastDayResultId
-        pastGame[that.data.pastDate].result = pastDayResult
-        wx.setStorage({
-          key: 'pastGame',
-          data: pastGame
-        })
-
-        // 展示排名信息，打开win弹窗
-        this.showWinAlert(res.result.myRank, res.result.rankResult)
-      },
-      fail: err => {
-        console.error(err)
-      },
-      complete: () => {
-        // 无论请求成功与否，都会执行
-        wx.hideLoading();  // 隐藏 loading
+        _id: pastDayResult._id,
+        words: pastDayWords,
+        rank_score: pastDayScore,
+        blossom_id: pastDayBlossom._id,
+        user_id: userInfo._id,
+        updated_at: app.getCurrentFormattedTime(),
+        published_date: pastDayBlossom.published_date
       }
+    }).then(res => {
+      let result = res.data.data;
+      let pastDayResultId = result.saveResultId
+      // 更新记录ID到本地缓存
+      pastDayResult._id = pastDayResultId
+      pastGame[that.data.pastDate].result = pastDayResult
+      wx.setStorage({
+        key: 'pastGame',
+        data: pastGame
+      })
+
+      // 展示排名信息，打开win弹窗
+      this.showWinAlert(result.myRank, result.rankResult)
+    }).catch(err => {
+      console.error('更新过往答题结果失败:', err)
+    }).finally(() => {
+      // 无论请求成功与否，都会执行
+      wx.hideLoading();  // 隐藏 loading
     })
   },
   replay: function () {

@@ -79,37 +79,31 @@ Page({
       title: 'Loading...',
       mask: true
     })
-    wx.cloud.callFunction({
-      name: 'updateUser',
-      data: {
-        data: {
-          _id: userInfo._id,
-          nickname: newNickName
-        }
-      },
-      success: res => {
-        userInfo.nickname = newNickName
-        wx.setStorage({
-          key: 'userInfo',
-          data: userInfo
-        })
-        this.setData({
-          nickname: newNickName
-        })
-        wx.navigateBack({
-          delta: 1
-        });
-      },
-      fail: err => {
-        wx.showToast({
-          title: '更新失败，请重试',
-          icon: 'none',
-          duration: 1500
-        });
-      },
-      complete: () => {
-        wx.hideLoading();  // 隐藏 loading
-      }
+    const apiService = require('../../utils/api.js');
+    apiService.updateUser({
+      _id: userInfo._id,
+      nickname: newNickName
+    }).then(res => {
+      userInfo.nickname = newNickName
+      wx.setStorage({
+        key: 'userInfo',
+        data: userInfo
+      })
+      this.setData({
+        nickname: newNickName
+      })
+      wx.navigateBack({
+        delta: 1
+      });
+    }).catch(err => {
+      console.error('更新昵称失败:', err);
+      wx.showToast({
+        title: '更新失败，请重试',
+        icon: 'none',
+        duration: 1500
+      });
+    }).finally(() => {
+      wx.hideLoading();  // 隐藏 loading
     })
   },
 })

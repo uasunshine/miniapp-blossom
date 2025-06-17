@@ -1,24 +1,31 @@
 // app.js
 App({
   onLaunch: function () {
-    if (!wx.cloud) {
-      wx.showToast({
-        title: '请升级微信客户端',
-      })
-      return;
-    } else {
-      wx.cloud.init({
-        // env 参数说明：
-        //   env 参数决定接下来小程序发起的云开发调用（wx.cloud.xxx）会默认请求到哪个云环境的资源
-        //   此处请填入环境 ID, 环境 ID 可打开云控制台查看
-        //   如不填则使用默认环境（第一个创建的环境）
-        env: "dev-3gd1fx5k95259d38",
-        traceUser: true,
-      });
-    }
+    // 初始化API配置
+    const apiConfig = require('./config/api.js');
+    const currentConfig = apiConfig[apiConfig.current];
 
-    this.globalData = {};
-    // this.initUserInfo()
+    this.globalData = {
+      apiBaseUrl: currentConfig.baseUrl,
+      mockMode: currentConfig.mockMode,
+      timeout: currentConfig.timeout
+    };
+
+    console.log('🚀 小程序启动');
+    console.log('📡 API配置:', this.globalData);
+
+    // 测试API服务是否正常
+    setTimeout(() => {
+      try {
+        const apiService = require('./utils/api.js');
+        const config = apiService.getConfig();
+        console.log('✅ API服务初始化成功:', config);
+      } catch (err) {
+        console.error('❌ API服务初始化失败:', err);
+      }
+    }, 100);
+
+    this.initUserInfo()
   },
 
   formatRank: function (rank) {
@@ -52,24 +59,36 @@ App({
   // 获取初始化用户信息
   initUserInfo() {
     return new Promise((resolve, reject) => {
-      wx.cloud.callFunction({
-        name: 'initUserInfo',
-        data: {
-          created_at: this.getCurrentFormattedTime(),
-        },
-        success: res => {
-          let userInfo = res.result;
-          wx.setStorageSync('userInfo', userInfo);
-          wx.setStorageSync('userInfoDate', this.todayDate()); // 保存用户信息的日期
-          resolve(userInfo); // 初始化完成后返回 userInfo
-        },
-        fail: err => {
-          wx.setStorageSync('userInfo', null);
-          reject(err);
-        }
-      });
+      // 确保在下一个事件循环中执行，让app完全初始化
+      setTimeout(() => {
+        const apiService = require('./utils/api.js');
+        wx.login({
+          success: (res) => {
+            if (res.code) {
+              // 将 code 发送到开发者服务器
+              apiService.initUserInfo({
+                code: res.code,
+                created_at: this.getCurrentFormattedTime(),
+              }).then(res => {
+                let userInfo = res.data.data;
+                wx.setStorageSync('userInfo', userInfo);
+                wx.setStorageSync('userInfoDate', this.todayDate()); // 保存用户信息的日期
+                resolve(userInfo); // 初始化完成后返回 userInfo
+              }).catch(err => {
+                wx.setStorageSync('userInfo', null);
+                reject(err);
+              });
+            } else {
+              reject(new Error('wx.login failed'));
+            }
+          },
+          fail: (err) => {
+            reject(err);
+          }
+        });
+      }, 0);
     });
-  },  
+  },
 
 
   getUserInfo() {

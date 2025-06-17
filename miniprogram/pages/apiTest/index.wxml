@@ -1,0 +1,52 @@
+<!-- API测试页面 -->
+<view class="container">
+  <view class="header">
+    <text class="title">API测试工具</text>
+    <text class="subtitle">用于测试新的API服务</text>
+  </view>
+
+  <view class="button-group">
+    <button class="test-btn" bindtap="testAllApis" disabled="{{testing}}">
+      {{testing ? '测试中...' : '测试所有API'}}
+    </button>
+    <button class="test-btn secondary" bindtap="testFileUpload">
+      测试文件上传
+    </button>
+    <button class="test-btn secondary" bindtap="testTodayBlossomApi">
+      测试今日题目API
+    </button>
+    <button class="test-btn secondary" bindtap="checkConfig">
+      检查配置
+    </button>
+    <button class="test-btn secondary" bindtap="checkCache">
+      检查缓存
+    </button>
+    <button class="test-btn danger" bindtap="clearCache">
+      清除缓存
+    </button>
+    <button class="test-btn secondary" bindtap="showDebugLogs">
+      查看调试日志
+    </button>
+    <button class="test-btn danger" bindtap="clearDebugLogs">
+      清除调试日志
+    </button>
+    <button class="test-btn danger" bindtap="clearLogs">
+      清空日志
+    </button>
+  </view>
+
+  <view class="logs-container">
+    <view class="logs-header">
+      <text>测试日志</text>
+      <text class="log-count">({{testResults.length}}条)</text>
+    </view>
+    <scroll-view class="logs" scroll-y="true">
+      <view class="log-item" wx:for="{{testResults}}" wx:key="index">
+        <text class="log-text">{{item}}</text>
+      </view>
+      <view class="empty-logs" wx:if="{{testResults.length === 0}}">
+        <text>暂无测试日志</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

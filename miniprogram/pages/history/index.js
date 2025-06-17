@@ -91,27 +91,22 @@ Page({
     })
     let that = this
     let userInfo = app.getLocalUserInfo()
-    wx.cloud.callFunction({
-      name: 'getBlossom',
-      data: {
-        todayDate: app.todayDate(),
-        user_id: userInfo._id
-      },
-      success: res => {
-        if (res) {
-          let blossomList = res.result
-          wx.setStorageSync('blossomList', blossomList)
-          that.setBlossom(blossomList)
-        }
-      },
-      fail: err => {
-        console.error(err)
-      },
-      complete: () => {
-        // 无论请求成功与否，都会执行
-        wx.hideLoading();  // 隐藏 loading
-        wx.stopPullDownRefresh();
+    const apiService = require('../../utils/api.js');
+    apiService.getBlossom({
+      todayDate: app.todayDate(),
+      user_id: userInfo._id
+    }).then(res => {
+      if (res && res.data) {
+        let blossomList = res.data.data
+        wx.setStorageSync('blossomList', blossomList)
+        that.setBlossom(blossomList)
       }
+    }).catch(err => {
+      console.error('获取题目历史失败:', err)
+    }).finally(() => {
+      // 无论请求成功与否，都会执行
+      wx.hideLoading();  // 隐藏 loading
+      wx.stopPullDownRefresh();
     })
   },
 

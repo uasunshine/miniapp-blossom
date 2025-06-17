@@ -125,16 +125,13 @@ Page({
     })
     let that = this
     let todayBlossom = wx.getStorageSync('todayBlossom')
-    wx.cloud.callFunction({
-      name: 'initTodayRank',
-      data: {
-        pageNo: that.data.pageNo,
-        pageSize: that.data.pageSize,
-        blossomId: todayBlossom._id
-      }
-    })
-    .then(res => {
-      let rankList = res.result
+    const apiService = require('../../utils/api.js');
+    apiService.initTodayRank({
+      pageNo: that.data.pageNo,
+      pageSize: that.data.pageSize,
+      blossomId: todayBlossom._id
+    }).then(res => {
+      let rankList = res.data.data
       if (rankList) {
         localRankListInfo.list = localRankListInfo.list.concat(rankList)
         this.data.rankList = this.data.rankList.concat(rankList)
@@ -158,6 +155,9 @@ Page({
           this.data.pageNo--
         }
       }
+    }).catch(err => {
+      console.error('获取排行榜失败:', err);
+    }).finally(() => {
       wx.hideLoading()
       wx.stopPullDownRefresh();
     })
@@ -225,18 +225,15 @@ Page({
     let that = this
     let todayBlossom = wx.getStorageSync('todayBlossom')
     let userInfo = app.getLocalUserInfo()
-    wx.cloud.callFunction({
-      name: 'initTodayRank',
-      data: {
-        pageNo: that.data.friendPageNo,
-        pageSize: that.data.pageSize,
-        blossomId: todayBlossom._id,
-        justFriend: true,
-        fromUserId: userInfo._id
-      }
-    })
-    .then(res => {
-      let rankList = res.result
+    const apiService = require('../../utils/api.js');
+    apiService.initTodayRank({
+      pageNo: that.data.friendPageNo,
+      pageSize: that.data.pageSize,
+      blossomId: todayBlossom._id,
+      justFriend: true,
+      fromUserId: userInfo._id
+    }).then(res => {
+      let rankList = res.data.data
       if (rankList) {
         localRankListInfo.list = localRankListInfo.list.concat(rankList)
         this.data.friendRankList = this.data.friendRankList.concat(rankList)
@@ -261,6 +258,9 @@ Page({
           this.data.friendPageNo--
         }
       }
+    }).catch(err => {
+      console.error('获取朋友排行榜失败:', err);
+    }).finally(() => {
       wx.hideLoading()
       wx.stopPullDownRefresh();
     })
