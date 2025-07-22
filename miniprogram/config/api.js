@@ -15,5 +15,5 @@ module.exports = {
   },
   
   // 当前环境 (可以通过构建工具或手动切换)
-  current: 'development'
+  current: 'production'
 };
